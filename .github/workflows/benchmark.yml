@@ -1,0 +1,141 @@
+name: Run 6-Language DjongBench
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "8.3" }
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "9.0.x" }
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.24", cache: false }
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Clone all 6 Djong frameworks
+        run: |
+          mkdir -p /tmp/bench
+          for r in DjongJS DjongPY DjongPHP DjongNET DjongGO DjongRS; do
+            git clone --depth 1 "https://github.com/sahabatservice/${r}.git" "/tmp/bench/${r}"
+          done
+
+      - name: Benchmark all 6 frameworks (5,000 JSON dynamic route dispatches)
+        run: |
+          echo "=== BENCHMARK RESULTS (ubuntu-latest, 5,000 requests GET /ping/:id) ==="
+
+          # 1. DjongJS
+          (cd /tmp/bench/DjongJS && node --input-type=module -e '
+            import { createApp } from "./src/index.js";
+            const app = createApp({ autoSecurity: true });
+            app.get("/ping/:id", (ctx) => ctx.json({ ok: true, id: ctx.params.id }));
+            const N = 5000, t0 = performance.now();
+            for (let i = 0; i < N; i++) await app.fetch(new Request("http://local/ping/" + i));
+            const ms = performance.now() - t0;
+            console.log("BENCH_JSON:" + JSON.stringify({ fw: "DjongJS", runtime: "Node.js 22 (Web Fetch)", ms: Number(ms.toFixed(1)), rps: Math.round(N / (ms / 1000)) }));
+          ')
+
+          # 2. DjongPY
+          (cd /tmp/bench/DjongPY && python3 -c '
+            import asyncio, json, time
+            from djongpy import create_app
+            app = create_app()
+            @app.get("/ping/:id")
+            def ping(ctx): ctx.json({"ok": True, "id": ctx.params["id"]})
+            async def main():
+                N = 5000; t0 = time.perf_counter()
+                for i in range(N): await app.handle_raw_request(method="GET", raw_path=f"/ping/{i}", headers={}, body=b"")
+                ms = (time.perf_counter() - t0) * 1000
+                print("BENCH_JSON:" + json.dumps({"fw": "DjongPY", "runtime": "Python 3.12 (async)", "ms": round(ms, 1), "rps": round(N / (ms / 1000))}))
+            asyncio.run(main())
+          ')
+
+          # 3. DjongPHP
+          (cd /tmp/bench/DjongPHP && php -r '
+            require_once "src/Autoload.php";
+            use DjongPHP\Core\{App, Context};
+            $app = new App();
+            $app->get("/ping/:id", fn (Context $ctx) => $ctx->json(["ok" => true, "id" => $ctx->params["id"]]));
+            $N = 5000; $t0 = microtime(true);
+            for ($i = 0; $i < $N; $i++) $app->handle("GET", "/ping/{$i}");
+            $ms = (microtime(true) - $t0) * 1000;
+            echo "BENCH_JSON:" . json_encode(["fw" => "DjongPHP", "runtime" => "PHP 8.3", "ms" => round($ms, 1), "rps" => (int) round($N / ($ms / 1000))]) . "\n";
+          ')
+
+          # 4. DjongNET
+          mkdir -p /tmp/bench/netbench
+          cat << 'EOF' > /tmp/bench/netbench/NetBench.csproj
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+            <ItemGroup><ProjectReference Include="../DjongNET/src/DjongNET/DjongNET.csproj" /></ItemGroup>
+          </Project>
+          EOF
+          cat << 'EOF' > /tmp/bench/netbench/Program.cs
+          using System.Diagnostics;
+          using System.Text.Json;
+          using DjongNET;
+          var app = new DjongApp("Bench");
+          app.Get("/ping/:id", ctx => ctx.Json(new { ok = true, id = ctx.Params["id"] }));
+          await app.HandleAsync("GET", "/ping/0"); // warmup JIT
+          const int N = 5000;
+          var sw = Stopwatch.StartNew();
+          for (int i = 0; i < N; i++) await app.HandleAsync("GET", $"/ping/{i}");
+          sw.Stop();
+          var ms = Math.Round(sw.Elapsed.TotalMilliseconds, 1);
+          Console.WriteLine("BENCH_JSON:" + JsonSerializer.Serialize(new { fw = "DjongNET", runtime = ".NET 9 (Release)", ms, rps = (int)Math.Round(N / (sw.Elapsed.TotalSeconds)) }));
+          EOF
+          dotnet run --project /tmp/bench/netbench -c Release
+
+          # 5. DjongGO
+          cat << 'EOF' > /tmp/bench/DjongGO/bench_run_test.go
+          package djonggo
+          import (
+            "fmt"
+            "net/http"
+            "net/http/httptest"
+            "testing"
+            "time"
+          )
+          func TestBenchRun(t *testing.T) {
+            app := New("Bench")
+            app.Get("/ping/:id", func(c *Context) { c.JSON(http.StatusOK, map[string]any{"ok": true, "id": c.Params["id"]}) })
+            const N = 5000
+            start := time.Now()
+            for i := 0; i < N; i++ {
+              rec := httptest.NewRecorder()
+              app.ServeHTTP(rec, httptest.NewRequest("GET", fmt.Sprintf("/ping/%d", i), nil))
+            }
+            ms := float64(time.Since(start).Microseconds()) / 1000.0
+            fmt.Printf("BENCH_JSON:{\"fw\":\"DjongGO\",\"runtime\":\"Go 1.24 (http.Handler)\",\"ms\":%.1f,\"rps\":%d}\n", ms, int(float64(N)/(ms/1000.0)))
+          }
+          EOF
+          (cd /tmp/bench/DjongGO && go test -v -run TestBenchRun .)
+
+          # 6. DjongRS
+          cat << 'EOF' > /tmp/bench/DjongRS/examples/bench_run.rs
+          use djongrs::{DjongApp, Request, Response};
+          use std::time::Instant;
+          fn main() {
+              let mut app = DjongApp::new("Bench");
+              app.get("/ping/:id", |req| {
+                  let id = req.params.get("id").map(String::as_str).unwrap_or("");
+                  Response::json(200, format!(r#"{{"ok":true,"id":"{}"}}"#, id))
+              });
+              let n: usize = 5000;
+              let start = Instant::now();
+              for i in 0..n {
+                  let _ = app.handle(Request::new("GET", &format!("/ping/{}", i), ""));
+              }
+              let ms = start.elapsed().as_secs_f64() * 1000.0;
+              let rps = (n as f64 / (ms / 1000.0)).round() as u64;
+              println!(r#"BENCH_JSON:{{"fw":"DjongRS","runtime":"Rust 2021 (--release)","ms":{:.1},"rps":{}}}"#, ms, rps);
+          }
+          EOF
+          (cd /tmp/bench/DjongRS && cargo run --release --example bench_run)
