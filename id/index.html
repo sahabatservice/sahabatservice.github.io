@@ -140,8 +140,11 @@
         </article>
       </div>
 
-      <h2>Benchmark Dispatch In-Process (5.000 Request JSON)</h2>
-      <p class="lead">Diukur secara lokal di Windows (CPU 4-core) dengan 5.000 request route dinamis (<code>GET /ping/:id</code>) dan security headers aktif.</p>
+      <h2>Benchmark Dispatch In-Process (Semua 6 Framework — 5.000 Request JSON)</h2>
+      <p class="lead">
+        Diukur pada mesin GitHub Actions <code>ubuntu-latest</code> yang sama dengan 5.000 request route dinamis (<code>GET /ping/:id</code>) dan security headers aktif
+        (<a href="https://github.com/sahabatservice/sahabatservice.github.io/actions/runs/50835656130" target="_blank" rel="noopener noreferrer" style="color:#38bdf8">verifikasi log CI #50835656130</a>).
+      </p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -153,9 +156,12 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>DjongPHP</strong></td><td>PHP 8.2 (in-process <code>handle()</code>)</td><td>293.7 ms</td><td><strong>17.023 req/s</strong></td></tr>
-            <tr><td><strong>DjongPY</strong></td><td>Python 3.13 (async <code>handle_raw_request()</code>)</td><td>523.2 ms</td><td><strong>9.556 req/s</strong></td></tr>
-            <tr><td><strong>DjongJS</strong></td><td>Node.js 22 (Web-Standard <code>app.fetch(Request)</code>)</td><td>3.807,0 ms</td><td><strong>1.313 req/s</strong></td></tr>
+            <tr><td><strong>DjongRS</strong></td><td>Rust 2021 (<code>--release</code>)</td><td>2.2 ms</td><td><strong>2.228.849 req/s</strong></td></tr>
+            <tr><td><strong>DjongGO</strong></td><td>Go 1.24 (<code>http.Handler</code>)</td><td>17.3 ms</td><td><strong>288.983 req/s</strong></td></tr>
+            <tr><td><strong>DjongNET</strong></td><td>.NET 9 (<code>Release</code>)</td><td>20.9 ms</td><td><strong>239.673 req/s</strong></td></tr>
+            <tr><td><strong>DjongPHP</strong></td><td>PHP 8.3 (<code>handle()</code>)</td><td>39.8 ms</td><td><strong>125.555 req/s</strong></td></tr>
+            <tr><td><strong>DjongPY</strong></td><td>Python 3.12 (<code>async</code>)</td><td>41.2 ms</td><td><strong>121.298 req/s</strong></td></tr>
+            <tr><td><strong>DjongJS</strong></td><td>Node.js 22 (Web-Standard <code>app.fetch(Request)</code>)</td><td>149.7 ms</td><td><strong>33.405 req/s</strong></td></tr>
           </tbody>
         </table>
       </div>
