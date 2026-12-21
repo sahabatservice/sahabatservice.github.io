@@ -123,6 +123,41 @@
             <a href="https://github.com/sahabatservice/DjongLang">Kode Sumber</a>
           </div>
         </article>
+        <article class="card">
+          <div class="card-head"><strong>djong-security-action</strong><span class="badge">GitHub Action</span></div>
+          <p>Pemindai CI zero-dependency untuk secret bocor, URL metadata SSRF, sink berbahaya, dan jumlah dependency eksternal.</p>
+          <div class="links">
+            <a href="https://github.com/sahabatservice/djong-security-action">Repositori</a>
+            <a href="https://github.com/sahabatservice/djong-security-action/releases">Rilis</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head"><strong>Djong Toolkit</strong><span class="badge">VS Code</span></div>
+          <p>Ekstensi VS Code terpadu dengan syntax highlighting .djong dan snippet untuk seluruh 6 framework Djong.</p>
+          <div class="links">
+            <a href="https://github.com/sahabatservice/djong-toolkit-vscode">Repositori</a>
+          </div>
+        </article>
+      </div>
+
+      <h2>Benchmark Dispatch In-Process (5.000 Request JSON)</h2>
+      <p class="lead">Diukur secara lokal di Windows (CPU 4-core) dengan 5.000 request route dinamis (<code>GET /ping/:id</code>) dan security headers aktif.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Framework</th>
+              <th>Runtime</th>
+              <th>Total Waktu (5.000 req)</th>
+              <th>Throughput</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>DjongPHP</strong></td><td>PHP 8.2 (in-process <code>handle()</code>)</td><td>293.7 ms</td><td><strong>17.023 req/s</strong></td></tr>
+            <tr><td><strong>DjongPY</strong></td><td>Python 3.13 (async <code>handle_raw_request()</code>)</td><td>523.2 ms</td><td><strong>9.556 req/s</strong></td></tr>
+            <tr><td><strong>DjongJS</strong></td><td>Node.js 22 (Web-Standard <code>app.fetch(Request)</code>)</td><td>3.807,0 ms</td><td><strong>1.313 req/s</strong></td></tr>
+          </tbody>
+        </table>
       </div>
 
       <h2>Matriks Runtime &amp; Fitur</h2>

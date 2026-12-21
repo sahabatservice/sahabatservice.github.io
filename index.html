@@ -123,6 +123,41 @@
             <a href="https://github.com/sahabatservice/DjongLang">Source</a>
           </div>
         </article>
+        <article class="card">
+          <div class="card-head"><strong>djong-security-action</strong><span class="badge">GitHub Action</span></div>
+          <p>Zero-dependency CI scanner for hardcoded secrets, cloud metadata SSRF literals, dangerous sinks, and external dependency counts.</p>
+          <div class="links">
+            <a href="https://github.com/sahabatservice/djong-security-action">Repository</a>
+            <a href="https://github.com/sahabatservice/djong-security-action/releases">Releases</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head"><strong>Djong Toolkit</strong><span class="badge">VS Code</span></div>
+          <p>Unified VS Code extension providing .djong syntax highlighting and snippets for all 6 Djong frameworks.</p>
+          <div class="links">
+            <a href="https://github.com/sahabatservice/djong-toolkit-vscode">Repository</a>
+          </div>
+        </article>
+      </div>
+
+      <h2>In-Process Dispatch Benchmark (5,000 JSON Requests)</h2>
+      <p class="lead">Measured locally on Windows (4-core CPU) dispatching 5,000 dynamic route requests (<code>GET /ping/:id</code>) with security headers enabled.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Framework</th>
+              <th>Runtime</th>
+              <th>Total Time (5,000 req)</th>
+              <th>Throughput</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>DjongPHP</strong></td><td>PHP 8.2 (in-process <code>handle()</code>)</td><td>293.7 ms</td><td><strong>17,023 req/s</strong></td></tr>
+            <tr><td><strong>DjongPY</strong></td><td>Python 3.13 (async <code>handle_raw_request()</code>)</td><td>523.2 ms</td><td><strong>9,556 req/s</strong></td></tr>
+            <tr><td><strong>DjongJS</strong></td><td>Node.js 22 (Web-Standard <code>app.fetch(Request)</code>)</td><td>3,807.0 ms</td><td><strong>1,313 req/s</strong></td></tr>
+          </tbody>
+        </table>
       </div>
 
       <h2>Runtime &amp; Feature Matrix</h2>
