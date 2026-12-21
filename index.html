@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <title>Djong Ecosystem — Zero-Dependency Frameworks &amp; Language</title>
+  <meta name="description" content="Zero-dependency, batteries-included full-stack frameworks across JavaScript, Python, PHP, .NET, Go, Rust, and the DjongLang (.djong) programming language." />
+  <style>
+    :root { --bg:#0b1120; --surface:#0f172a; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --heading:#f8fafc; --accent:#38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 72px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    header img { width: 260px; max-width: 100%; height: auto; display: block; }
+    .lang-nav { display: flex; gap: 8px; }
+    .pill { padding: 6px 14px; border-radius: 999px; font-size: 13px; text-decoration: none; color: var(--muted); border: 1px solid var(--border); background: var(--surface); }
+    .pill.active, .pill:hover { color: var(--accent); border-color: rgba(56,189,248,0.5); }
+    h1 { font-size: 30px; color: var(--heading); margin: 0 0 10px; letter-spacing: -0.02em; }
+    h2 { font-size: 20px; color: var(--heading); margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .lead { color: #cbd5e1; max-width: 780px; margin: 0 0 26px; font-size: 15.5px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .card:hover { border-color: #334155; }
+    .card-head { display: flex; justify-content: space-between; align-items: baseline; }
+    .card-head strong { font-size: 18px; color: var(--heading); }
+    .badge { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: #1e293b; color: #7dd3fc; font-weight: 600; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; font-size: 13px; }
+    .links a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .links a:hover { text-decoration: underline; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+    th, td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    th { background: #131f33; color: var(--heading); white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: none; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #1e293b; color: #7dd3fc; padding: 2px 6px; border-radius: 4px; font-size: 12.5px; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="./assets/djong-ecosystem-logo.svg" alt="Djong Ecosystem" />
+      <nav class="lang-nav" aria-label="Language">
+        <a class="pill active" href="./index.html" aria-current="page">English</a>
+        <a class="pill" href="./id/index.html">Bahasa Indonesia</a>
+        <a class="pill" href="https://github.com/sahabatservice" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Djong Ecosystem</h1>
+      <p class="lead">
+        A unified collection of six zero-dependency full-stack web frameworks and one immutable-by-default programming language.
+        Every project uses only its host standard library and shares a consistent architecture: Zero-API RPC, schema validation,
+        plugin lifecycle, MCP server, enterprise security guards, telemetry, and bilingual documentation.
+      </p>
+
+      <h2>Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="card-head"><strong>DjongJS</strong><span class="badge">Node.js 22+</span></div>
+          <p>Zero-npm full-stack reactive JavaScript framework with Signals, native SQLite, RPC, SSE, WebSocket, AI, and MCP.</p>
+          <div class="links">
+            <a href="https://sahabatservice.github.io/DjongJS/">Docs</a>
+            <a href="https://sahabatservice.github.io/DjongJS/playground.html">Playground</a>
+            <a href="https://github.com/sahabatservice/DjongJS">Source</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head"><strong>DjongPY</strong><span class="badge">Python 3.11+</span></div>
+          <p>Zero-pip full-stack Python framework with ASGI 3.0 portability, native SQLite, RPC, Auth, Queue, AI, and MCP.</p>
+          <div class="links">
+            <a href="https://sahabatservice.github.io/DjongPY/">Docs</a>
+            <a href="https://sahabatservice.github.io/DjongPY/playground.html">Playground</a>
+            <a href="https://github.com/sahabatservice/DjongPY">Source</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head"><strong>DjongPHP</strong><span class="badge">PHP 8.1+</span></div>
+          <p>Zero-Composer full-stack PHP framework with built-in PSR-4 autoloader, SQLite, RPC, RBAC, TOTP, Webhooks, and MCP.</p>
+          <div class="links">
+            <a href="https://sahabatservice.github.io/DjongPHP/">Docs</a>
+            <a href="https://sahabatservice.github.io/DjongPHP/playground.html">Playground</a>
+            <a href="https://github.com/sahabatservice/DjongPHP">Source</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head"><strong>DjongNET</strong><span class="badge">.NET 9</span></div>
+          <p>Zero-NuGet full-stack C# / .NET 9 framework built purely on the BCL with RPC, Plugins, Auth, Telemetry, and MCP.</p>
+          <div class="links">
+            <a href="https://sahabatservice.github.io/DjongNET/">Docs</a>
+            <a href="https://sahabatservice.github.io/DjongNET/playground.html">Playground</a>
+            <a href="https://github.com/sahabatservice/DjongNET">Source</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head"><strong>DjongGO</strong><span class="badge">Go 1.23+</span></div>
+          <p>Zero-module single-binary Go framework using pure stdlib with http.Handler portability, RPC, Auth, Queue, and MCP.</p>
+          <div class="links">
+            <a href="https://sahabatservice.github.io/DjongGO/">Docs</a>
+            <a href="https://sahabatservice.github.io/DjongGO/playground.html">Playground</a>
+            <a href="https://github.com/sahabatservice/DjongGO">Source</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head"><strong>DjongRS</strong><span class="badge">Rust 2021</span></div>
+          <p>Zero-crate memory-safe Rust framework using pure std with RPC, Plugins, PBKDF2/HMAC Auth, TOTP, SSE, WebSocket, and MCP.</p>
+          <div class="links">
+            <a href="https://sahabatservice.github.io/DjongRS/">Docs</a>
+            <a href="https://sahabatservice.github.io/DjongRS/playground.html">Playground</a>
+            <a href="https://github.com/sahabatservice/DjongRS">Source</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head"><strong>DjongLang</strong><span class="badge">.djong</span></div>
+          <p>Zero-dependency immutable-by-default programming language with static type checker, interpreter, REPL, and JS/Python/C11 transpiler.</p>
+          <div class="links">
+            <a href="https://sahabatservice.github.io/DjongLang/">Docs</a>
+            <a href="https://sahabatservice.github.io/DjongLang/playground.html">Playground</a>
+            <a href="https://github.com/sahabatservice/DjongLang">Source</a>
+          </div>
+        </article>
+      </div>
+
+      <h2>Runtime &amp; Feature Matrix</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Requirement</th>
+              <th>External Deps</th>
+              <th>Core Architecture</th>
+              <th>Security &amp; Ops</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>DjongJS</strong></td><td>Node.js &gt;= 22</td><td><code>0</code></td><td>RPC, Signals, SQLite, SSE, WS, MCP</td><td>SSRF, CSP Nonce, HSTS, Revocation, Lockout, Prometheus</td></tr>
+            <tr><td><strong>DjongPY</strong></td><td>Python &gt;= 3.11</td><td><code>0</code></td><td>RPC, ASGI 3.0, SQLite, SSE, WS, MCP</td><td>SSRF, CSP Nonce, HSTS, Revocation, Lockout, Prometheus</td></tr>
+            <tr><td><strong>DjongPHP</strong></td><td>PHP &gt;= 8.1</td><td><code>0</code></td><td>RPC, PSR-4, SQLite, SSE, WS, MCP</td><td>SSRF, CSP Nonce, HSTS, Revocation, Lockout, Prometheus</td></tr>
+            <tr><td><strong>DjongNET</strong></td><td>.NET 9 SDK</td><td><code>0</code></td><td>RPC, DjongDB, SSE, WS, MCP</td><td>SSRF, CSP Nonce, HSTS, Revocation, Lockout, Prometheus</td></tr>
+            <tr><td><strong>DjongGO</strong></td><td>Go &gt;= 1.23</td><td><code>0</code></td><td>RPC, http.Handler, DjongDB, SSE, WS, MCP</td><td>SSRF, CSP Nonce, HSTS, Revocation, Lockout, Prometheus</td></tr>
+            <tr><td><strong>DjongRS</strong></td><td>Rust 2021</td><td><code>0</code></td><td>RPC, pure std, DjongDB, SSE, WS, MCP</td><td>SSRF, CSP Nonce, HSTS, Revocation, Lockout, Prometheus</td></tr>
+            <tr><td><strong>DjongLang</strong></td><td>Python &gt;= 3.11</td><td><code>0</code></td><td>Lexer, Parser, TypeChecker, Interpreter, JS/Py/C11</td><td>Immutable-by-default <code>let</code>, <code>Ok</code>/<code>Err</code>, <code>Some</code>/<code>None</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer>
+      <span>MIT License — Copyright (c) 2026 sahabatservice</span>
+      <span><a href="https://github.com/sahabatservice">github.com/sahabatservice</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 120" width="540" height="120" role="img" aria-label="Djong Ecosystem">
+  <defs>
+    <linearGradient id="bgEco" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="sailEco" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="536" height="116" rx="22" fill="url(#bgEco)" stroke="#334155" stroke-width="2" />
+  <rect x="16" y="16" width="88" height="88" rx="18" fill="#1E293B" stroke="#334155" stroke-width="1.5" />
+  <path d="M58 28 L86 66 L58 66 Z" fill="url(#sailEco)" />
+  <path d="M52 38 L52 66 L34 66 Z" fill="#34D399" opacity="0.95" />
+  <path d="M28 71 L92 71 L83 85 L37 85 Z" fill="#E2E8F0" />
+  <path d="M34 77 L86 77" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M26 92 Q43 86 60 92 T94 92" fill="none" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round" />
+  <text x="124" y="68" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="42" font-weight="800" fill="#F8FAFC" letter-spacing="-1">
+    Djong <tspan fill="#38BDF8">Ecosystem</tspan>
+  </text>
+  <text x="126" y="92" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#94A3B8" letter-spacing="0.6">
+    ZERO-DEPENDENCY FRAMEWORKS &amp; LANGUAGE
+  </text>
+</svg>
