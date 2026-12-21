@@ -43,19 +43,22 @@ jobs:
           ')
 
           # 2. DjongPY
-          (cd /tmp/bench/DjongPY && python3 -c '
+          python3 -c 'import textwrap, pathlib; pathlib.Path("/tmp/bench/DjongPY/bench_run.py").write_text(textwrap.dedent("""
             import asyncio, json, time
             from djongpy import create_app
             app = create_app()
             @app.get("/ping/:id")
             def ping(ctx): ctx.json({"ok": True, "id": ctx.params["id"]})
             async def main():
-                N = 5000; t0 = time.perf_counter()
-                for i in range(N): await app.handle_raw_request(method="GET", raw_path=f"/ping/{i}", headers={}, body=b"")
+                N = 5000
+                t0 = time.perf_counter()
+                for i in range(N):
+                    await app.handle_raw_request(method="GET", raw_path=f"/ping/{i}", headers={}, body=b"")
                 ms = (time.perf_counter() - t0) * 1000
                 print("BENCH_JSON:" + json.dumps({"fw": "DjongPY", "runtime": "Python 3.12 (async)", "ms": round(ms, 1), "rps": round(N / (ms / 1000))}))
             asyncio.run(main())
-          ')
+          """).lstrip())'
+          (cd /tmp/bench/DjongPY && python3 bench_run.py)
 
           # 3. DjongPHP
           (cd /tmp/bench/DjongPHP && php -r '
