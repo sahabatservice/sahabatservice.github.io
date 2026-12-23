@@ -18,6 +18,11 @@
 - DjongRS (crates.io): `cargo add djongrs` | https://crates.io/crates/djongrs
 - DjongLang (PyPI): `pip install djonglang` | https://pypi.org/project/djonglang/
 - Djong Toolkit (VS Code Marketplace): `code --install-extension sahabatservice.djong-toolkit` | https://marketplace.visualstudio.com/items?itemName=sahabatservice.djong-toolkit
+- djong_flutter (pub.dev): `flutter pub add djong_flutter` | https://pub.dev/packages/djong_flutter
+- @djong/ui (npm): `npm install @djong/ui` | https://www.npmjs.com/package/@djong/ui
+- @djong/ai-sdk (npm): `npm install @djong/ai-sdk` | https://www.npmjs.com/package/@djong/ai-sdk
+- @djong/cron (npm): `npm install @djong/cron` | https://www.npmjs.com/package/@djong/cron
+- djong-security-action (GitHub Marketplace): `uses: sahabatservice/djong-security-action@v0.1.1` | https://github.com/marketplace/actions/djong-security-zero-dep-audit
 
 ## Projects (All 0 External Dependencies)
 - **DjongJS** (Node.js >= 22): https://sahabatservice.github.io/DjongJS/ | Repo: https://github.com/sahabatservice/DjongJS

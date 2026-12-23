@@ -36,6 +36,11 @@ Inspired by the Nusantara *Djong* ship — built with massive capacity and multi
 | **DjongRS** | [crates.io](https://crates.io/crates/djongrs) | `cargo add djongrs` |
 | **DjongLang** | [PyPI](https://pypi.org/project/djonglang/) | `pip install djonglang` |
 | **Djong Toolkit** | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=sahabatservice.djong-toolkit) | `code --install-extension sahabatservice.djong-toolkit` |
+| **djong_flutter** | [pub.dev](https://pub.dev/packages/djong_flutter) | `flutter pub add djong_flutter` |
+| **@djong/ui** | [npm](https://www.npmjs.com/package/@djong/ui) | `npm install @djong/ui` |
+| **@djong/ai-sdk** | [npm](https://www.npmjs.com/package/@djong/ai-sdk) | `npm install @djong/ai-sdk` |
+| **@djong/cron** | [npm](https://www.npmjs.com/package/@djong/cron) | `npm install @djong/cron` |
+| **djong-security-action** | [GitHub Marketplace](https://github.com/marketplace/actions/djong-security-zero-dep-audit) | `uses: sahabatservice/djong-security-action@v0.1.1` |
 
 ---
 
