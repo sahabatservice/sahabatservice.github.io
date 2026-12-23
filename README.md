@@ -40,7 +40,9 @@ Inspired by the Nusantara *Djong* ship — built with massive capacity and multi
 | **@djong/ui** | [npm](https://www.npmjs.com/package/@djong/ui) | `npm install @djong/ui` |
 | **@djong/ai-sdk** | [npm](https://www.npmjs.com/package/@djong/ai-sdk) | `npm install @djong/ai-sdk` |
 | **@djong/cron** | [npm](https://www.npmjs.com/package/@djong/cron) | `npm install @djong/cron` |
+| **@djong/mcp** | [npm](https://www.npmjs.com/package/@djong/mcp) | `npx -y @djong/mcp` |
 | **djong-security-action** | [GitHub Marketplace](https://github.com/marketplace/actions/djong-security-zero-dep-audit) | `uses: sahabatservice/djong-security-action@v0.1.1` |
+| **djong-saas-kit** | [GitHub Template](https://github.com/sahabatservice/djong-saas-kit) | `git clone https://github.com/sahabatservice/djong-saas-kit.git` |
 
 ---
 
@@ -61,6 +63,8 @@ Inspired by the Nusantara *Djong* ship — built with massive capacity and multi
 | **@djong/ui** | Web Components (ESM) | `0` | [README](https://github.com/sahabatservice/djong-ui#readme) | — | [Repo](https://github.com/sahabatservice/djong-ui) |
 | **@djong/ai-sdk** | TypeScript / ESM | `0` | [README](https://github.com/sahabatservice/djong-ai-sdk#readme) | — | [Repo](https://github.com/sahabatservice/djong-ai-sdk) |
 | **@djong/cron** | TypeScript / ESM | `0` | [README](https://github.com/sahabatservice/djong-cron#readme) | — | [Repo](https://github.com/sahabatservice/djong-cron) |
+| **@djong/mcp** | Node.js / MCP (stdio + HTTP) | `0` | [README](https://github.com/sahabatservice/djong-mcp#readme) | — | [Repo](https://github.com/sahabatservice/djong-mcp) |
+| **djong-saas-kit** | GitHub Template (Node.js / SQLite) | `0` | [README](https://github.com/sahabatservice/djong-saas-kit#readme) | — | [Repo](https://github.com/sahabatservice/djong-saas-kit) |
 
 ---
 

@@ -22,7 +22,9 @@
 - @djong/ui (npm): `npm install @djong/ui` | https://www.npmjs.com/package/@djong/ui
 - @djong/ai-sdk (npm): `npm install @djong/ai-sdk` | https://www.npmjs.com/package/@djong/ai-sdk
 - @djong/cron (npm): `npm install @djong/cron` | https://www.npmjs.com/package/@djong/cron
+- @djong/mcp (npm): `npx -y @djong/mcp` | https://www.npmjs.com/package/@djong/mcp
 - djong-security-action (GitHub Marketplace): `uses: sahabatservice/djong-security-action@v0.1.1` | https://github.com/marketplace/actions/djong-security-zero-dep-audit
+- djong-saas-kit (GitHub Template): `git clone https://github.com/sahabatservice/djong-saas-kit.git` | https://github.com/sahabatservice/djong-saas-kit
 
 ## Projects (All 0 External Dependencies)
 - **DjongJS** (Node.js >= 22): https://sahabatservice.github.io/DjongJS/ | Repo: https://github.com/sahabatservice/DjongJS
@@ -38,6 +40,8 @@
 - **@djong/ui** (8 headless & accessible Web Components — dialog, drawer, tabs, toast, command, table, combobox, form): https://github.com/sahabatservice/djong-ui
 - **@djong/ai-sdk** (Universal streaming AI/LLM + MCP Client SDK — OpenAI, Gemini, Anthropic, Ollama, tool-calling, structured output, fallback, circuit breaker): https://github.com/sahabatservice/djong-ai-sdk
 - **@djong/cron** (Timezone-aware 5/6-field cron parser via Intl.DateTimeFormat, EN/ID schedule explainer, overlap-safe CronScheduler): https://github.com/sahabatservice/djong-cron
+- **@djong/mcp** (Official zero-dependency Model Context Protocol (MCP) server — stdio + Streamable HTTP, 5 tools, 3 resources, 2 prompts): https://github.com/sahabatservice/djong-mcp
+- **djong-saas-kit** (Zero-dependency multi-tenant SaaS starter template — SQLite, Auth + TOTP 2FA + RBAC, Billing HMAC webhooks, SSE Audit Logs, built-in MCP, Dashboard UI, Dockerfile): https://github.com/sahabatservice/djong-saas-kit
 
 ## Verified Benchmark (5,000 Dynamic JSON Route Dispatches on Ubuntu CI)
 - DjongRS (Rust 2021 --release): 2,228,849 req/s (2.2 ms)
