@@ -52,6 +52,10 @@ Inspired by the Nusantara *Djong* ship — built with massive capacity and multi
 | **DjongLang** | `.djong` (`JS`/`Py`/`C11`) | `0` | [Docs](https://sahabatservice.github.io/DjongLang/) / [ID](https://sahabatservice.github.io/DjongLang/id/) | [Playground](https://sahabatservice.github.io/DjongLang/playground.html) | [Repo](https://github.com/sahabatservice/DjongLang) |
 | **djong-security-action** | GitHub Actions | `0` | [README](https://github.com/sahabatservice/djong-security-action) | — | [Repo](https://github.com/sahabatservice/djong-security-action) |
 | **Djong Toolkit** | VS Code `>= 1.80` | `0` | [README](https://github.com/sahabatservice/djong-toolkit-vscode) | — | [Repo](https://github.com/sahabatservice/djong-toolkit-vscode) |
+| **djong_flutter** | Dart / Flutter | `0` | [README](https://github.com/sahabatservice/djong_flutter#readme) | — | [Repo](https://github.com/sahabatservice/djong_flutter) |
+| **@djong/ui** | Web Components (ESM) | `0` | [README](https://github.com/sahabatservice/djong-ui#readme) | — | [Repo](https://github.com/sahabatservice/djong-ui) |
+| **@djong/ai-sdk** | TypeScript / ESM | `0` | [README](https://github.com/sahabatservice/djong-ai-sdk#readme) | — | [Repo](https://github.com/sahabatservice/djong-ai-sdk) |
+| **@djong/cron** | TypeScript / ESM | `0` | [README](https://github.com/sahabatservice/djong-cron#readme) | — | [Repo](https://github.com/sahabatservice/djong-cron) |
 
 ---
 

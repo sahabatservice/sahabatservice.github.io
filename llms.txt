@@ -29,6 +29,10 @@
 - **DjongLang** (.djong language, JS/Python/C11 transpiler): https://sahabatservice.github.io/DjongLang/ | Repo: https://github.com/sahabatservice/DjongLang
 - **djong-security-action** (GitHub Action): https://github.com/sahabatservice/djong-security-action
 - **djong-toolkit-vscode** (VS Code Extension): https://github.com/sahabatservice/djong-toolkit-vscode
+- **djong_flutter** (Dart / Flutter SDK — RPC, DjongSignal<T>, DjongBuilder, SSE /__djong/live, WebSocket, Offline Queue, Auth + 2FA): https://github.com/sahabatservice/djong_flutter
+- **@djong/ui** (8 headless & accessible Web Components — dialog, drawer, tabs, toast, command, table, combobox, form): https://github.com/sahabatservice/djong-ui
+- **@djong/ai-sdk** (Universal streaming AI/LLM + MCP Client SDK — OpenAI, Gemini, Anthropic, Ollama, tool-calling, structured output, fallback, circuit breaker): https://github.com/sahabatservice/djong-ai-sdk
+- **@djong/cron** (Timezone-aware 5/6-field cron parser via Intl.DateTimeFormat, EN/ID schedule explainer, overlap-safe CronScheduler): https://github.com/sahabatservice/djong-cron
 
 ## Verified Benchmark (5,000 Dynamic JSON Route Dispatches on Ubuntu CI)
 - DjongRS (Rust 2021 --release): 2,228,849 req/s (2.2 ms)
