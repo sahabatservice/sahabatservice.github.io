@@ -23,6 +23,19 @@ Inspired by the Nusantara *Djong* ship — built with massive capacity and multi
 
 ---
 
+## Quick Start (Official Package Registries)
+
+| Package | Registry | Install / Run Command |
+| --- | --- | --- |
+| **DjongJS** | [npm](https://www.npmjs.com/package/djongjs) | `npm install djongjs` |
+| **create-djong** | [npm](https://www.npmjs.com/package/create-djong) | `npx create-djong` |
+| **DjongPY** | [PyPI](https://pypi.org/project/djongpy/) | `pip install djongpy` |
+| **DjongPHP** | [Packagist](https://packagist.org/packages/sahabatservice/djongphp) | `composer require sahabatservice/djongphp` |
+| **DjongGO** | [pkg.go.dev](https://pkg.go.dev/github.com/sahabatservice/DjongGO) | `go get github.com/sahabatservice/DjongGO@v0.1.0` |
+| **DjongLang** | [PyPI](https://pypi.org/project/djonglang/) | `pip install djonglang` |
+
+---
+
 ## Ecosystem Directory
 
 | Project | Runtime | External Deps | Documentation | Playground | Source |

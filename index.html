@@ -81,6 +81,8 @@
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
     th, td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+    td a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    td a:hover { text-decoration: underline; }
     th { background: #131f33; color: var(--heading); white-space: nowrap; }
     tbody tr:last-child td { border-bottom: none; }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #1e293b; color: #7dd3fc; padding: 2px 6px; border-radius: 4px; font-size: 12.5px; }
@@ -106,6 +108,27 @@
         Every project uses only its host standard library and shares a consistent architecture: Zero-API RPC, schema validation,
         plugin lifecycle, MCP server, enterprise security guards, telemetry, and bilingual documentation.
       </p>
+
+      <h2>Quick Start &mdash; Official Package Registries</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Registry</th>
+              <th>Install / Run Command</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>DjongJS</strong></td><td><a href="https://www.npmjs.com/package/djongjs">npm</a></td><td><code>npm install djongjs</code></td></tr>
+            <tr><td><strong>create-djong</strong></td><td><a href="https://www.npmjs.com/package/create-djong">npm</a></td><td><code>npx create-djong</code></td></tr>
+            <tr><td><strong>DjongPY</strong></td><td><a href="https://pypi.org/project/djongpy/">PyPI</a></td><td><code>pip install djongpy</code></td></tr>
+            <tr><td><strong>DjongPHP</strong></td><td><a href="https://packagist.org/packages/sahabatservice/djongphp">Packagist</a></td><td><code>composer require sahabatservice/djongphp</code></td></tr>
+            <tr><td><strong>DjongGO</strong></td><td><a href="https://pkg.go.dev/github.com/sahabatservice/DjongGO">pkg.go.dev</a></td><td><code>go get github.com/sahabatservice/DjongGO@v0.1.0</code></td></tr>
+            <tr><td><strong>DjongLang</strong></td><td><a href="https://pypi.org/project/djonglang/">PyPI</a></td><td><code>pip install djonglang</code></td></tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2>Projects</h2>
       <div class="grid">

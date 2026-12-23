@@ -8,6 +8,14 @@
 - Full LLM Reference: https://sahabatservice.github.io/llms-full.txt
 - GitHub Organization / Author: https://github.com/sahabatservice
 
+## Official Package Registries
+- DjongJS (npm): `npm install djongjs` | https://www.npmjs.com/package/djongjs
+- create-djong (npm): `npx create-djong` | https://www.npmjs.com/package/create-djong
+- DjongPY (PyPI): `pip install djongpy` | https://pypi.org/project/djongpy/
+- DjongPHP (Packagist): `composer require sahabatservice/djongphp` | https://packagist.org/packages/sahabatservice/djongphp
+- DjongGO (pkg.go.dev): `go get github.com/sahabatservice/DjongGO@v0.1.0` | https://pkg.go.dev/github.com/sahabatservice/DjongGO
+- DjongLang (PyPI): `pip install djonglang` | https://pypi.org/project/djonglang/
+
 ## Projects (All 0 External Dependencies)
 - **DjongJS** (Node.js >= 22): https://sahabatservice.github.io/DjongJS/ | Repo: https://github.com/sahabatservice/DjongJS
 - **DjongPY** (Python >= 3.11, ASGI 3.0): https://sahabatservice.github.io/DjongPY/ | Repo: https://github.com/sahabatservice/DjongPY
