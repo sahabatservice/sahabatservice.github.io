@@ -31,8 +31,11 @@ Inspired by the Nusantara *Djong* ship — built with massive capacity and multi
 | **create-djong** | [npm](https://www.npmjs.com/package/create-djong) | `npx create-djong` |
 | **DjongPY** | [PyPI](https://pypi.org/project/djongpy/) | `pip install djongpy` |
 | **DjongPHP** | [Packagist](https://packagist.org/packages/sahabatservice/djongphp) | `composer require sahabatservice/djongphp` |
+| **DjongNET** | [NuGet](https://www.nuget.org/packages/DjongNET) | `dotnet add package DjongNET` |
 | **DjongGO** | [pkg.go.dev](https://pkg.go.dev/github.com/sahabatservice/DjongGO) | `go get github.com/sahabatservice/DjongGO@v0.1.0` |
+| **DjongRS** | [crates.io](https://crates.io/crates/djongrs) | `cargo add djongrs` |
 | **DjongLang** | [PyPI](https://pypi.org/project/djonglang/) | `pip install djonglang` |
+| **Djong Toolkit** | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=sahabatservice.djong-toolkit) | `code --install-extension sahabatservice.djong-toolkit` |
 
 ---
 

@@ -13,8 +13,11 @@
 - create-djong (npm): `npx create-djong` | https://www.npmjs.com/package/create-djong
 - DjongPY (PyPI): `pip install djongpy` | https://pypi.org/project/djongpy/
 - DjongPHP (Packagist): `composer require sahabatservice/djongphp` | https://packagist.org/packages/sahabatservice/djongphp
+- DjongNET (NuGet): `dotnet add package DjongNET` | https://www.nuget.org/packages/DjongNET
 - DjongGO (pkg.go.dev): `go get github.com/sahabatservice/DjongGO@v0.1.0` | https://pkg.go.dev/github.com/sahabatservice/DjongGO
+- DjongRS (crates.io): `cargo add djongrs` | https://crates.io/crates/djongrs
 - DjongLang (PyPI): `pip install djonglang` | https://pypi.org/project/djonglang/
+- Djong Toolkit (VS Code Marketplace): `code --install-extension sahabatservice.djong-toolkit` | https://marketplace.visualstudio.com/items?itemName=sahabatservice.djong-toolkit
 
 ## Projects (All 0 External Dependencies)
 - **DjongJS** (Node.js >= 22): https://sahabatservice.github.io/DjongJS/ | Repo: https://github.com/sahabatservice/DjongJS
