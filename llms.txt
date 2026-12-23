@@ -1,0 +1,29 @@
+# Djong Ecosystem
+
+> Zero-dependency, batteries-included full-stack web frameworks across JavaScript, Python, PHP, .NET, Go, and Rust, plus DjongLang (.djong) — an immutable-by-default programming language. MIT Licensed.
+
+## Canonical Sites
+- Portal (English): https://sahabatservice.github.io/
+- Portal (Bahasa Indonesia): https://sahabatservice.github.io/id/
+- Full LLM Reference: https://sahabatservice.github.io/llms-full.txt
+- GitHub Organization / Author: https://github.com/sahabatservice
+
+## Projects (All 0 External Dependencies)
+- **DjongJS** (Node.js >= 22): https://sahabatservice.github.io/DjongJS/ | Repo: https://github.com/sahabatservice/DjongJS
+- **DjongPY** (Python >= 3.11, ASGI 3.0): https://sahabatservice.github.io/DjongPY/ | Repo: https://github.com/sahabatservice/DjongPY
+- **DjongPHP** (PHP >= 8.1, 0 Composer): https://sahabatservice.github.io/DjongPHP/ | Repo: https://github.com/sahabatservice/DjongPHP
+- **DjongNET** (.NET 9, 0 NuGet): https://sahabatservice.github.io/DjongNET/ | Repo: https://github.com/sahabatservice/DjongNET
+- **DjongGO** (Go >= 1.23, pure stdlib): https://sahabatservice.github.io/DjongGO/ | Repo: https://github.com/sahabatservice/DjongGO
+- **DjongRS** (Rust 2021, pure std): https://sahabatservice.github.io/DjongRS/ | Repo: https://github.com/sahabatservice/DjongRS
+- **DjongLang** (.djong language, JS/Python/C11 transpiler): https://sahabatservice.github.io/DjongLang/ | Repo: https://github.com/sahabatservice/DjongLang
+- **djong-security-action** (GitHub Action): https://github.com/sahabatservice/djong-security-action
+- **djong-toolkit-vscode** (VS Code Extension): https://github.com/sahabatservice/djong-toolkit-vscode
+
+## Verified Benchmark (5,000 Dynamic JSON Route Dispatches on Ubuntu CI)
+- DjongRS (Rust 2021 --release): 2,228,849 req/s (2.2 ms)
+- DjongGO (Go 1.24 http.Handler): 288,983 req/s (17.3 ms)
+- DjongNET (.NET 9 Release): 239,673 req/s (20.9 ms)
+- DjongPHP (PHP 8.3 handle()): 125,555 req/s (39.8 ms)
+- DjongPY (Python 3.12 async): 121,298 req/s (41.2 ms)
+- DjongJS (Node.js 22 Web Fetch): 33,405 req/s (149.7 ms)
+- Verifiable CI Run: https://github.com/sahabatservice/sahabatservice.github.io/actions/runs/50835656130

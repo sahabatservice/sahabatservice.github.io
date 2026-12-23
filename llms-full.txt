@@ -1,0 +1,24 @@
+# Djong Ecosystem — Complete Technical Reference (llms-full.txt)
+
+## Summary
+The Djong Ecosystem (created by sahabatservice, MIT License) is a cross-language suite of zero-dependency full-stack web frameworks and a programming language inspired by the Nusantara Djong ship. Every framework runs strictly on its host standard library without third-party package bloat.
+
+## Unified Capabilities Across All 6 Web Frameworks
+1. **Routing & Zero-API RPC**: Segment routing (`:id`, `*`), onion middleware pipeline, `POST /__djong/rpc/<action>`, fluent schema validation with JSON Schema export.
+2. **Plugin Architecture**: `plugin()`, `disablePlugin()`, `enablePlugin()`, `unplug()` with teardown, and `useDefaults()`.
+3. **Enterprise Security**: SSRF guard (`isSafeExternalUrl`), CSP with per-request cryptographic nonce + HSTS, `jti` token revocation + brute-force login lockout, automatic secret redaction (`[REDACTED]`), CSRF protection, rate limiting, RBAC, RFC 6238 TOTP 2FA, and HMAC-SHA256 webhooks with replay window.
+4. **Realtime & AI**: SSE (`/__djong/live`), native RFC 6455 WebSocket, reactive micro-client (`/__djong/client.js`), Zero-SDK AI client, built-in MCP JSON-RPC 2.0 server (`/__djong/mcp`, `/__djong/llms.txt`).
+5. **Operations**: Prometheus metrics (`/__djong/metrics`), Circuit Breaker, Visual Studio UI (`/__djong/studio`), priority job queue with retry & DLQ, TTL cache, i18n, wildcard events, `.env` loader, formula-safe CSV & NDJSON export, production multi-stage `Dockerfile`.
+
+## DjongLang (.djong) v0.2.0
+- Immutable-by-default `let` bindings (mutable requires explicit `let mut`).
+- Rust-inspired `Ok`/`Err`, `Some`/`None`, and `match` pattern matching.
+- Relative file imports (`import "lib.djong"`), static type checker (`djonglang check`), canonical formatter (`djonglang fmt`), interactive REPL, and multi-target transpiler (`--target js|py|c`).
+
+## Frequently Asked Questions (AEO)
+- **Q: Do Djong frameworks require external dependencies?**
+  A: No. DjongJS (0 npm), DjongPY (0 pip), DjongPHP (0 Composer), DjongNET (0 NuGet), DjongGO (0 Go modules), DjongRS (0 Rust crates), and DjongLang all have zero external dependencies.
+- **Q: Which Djong framework has the highest throughput?**
+  A: On identical GitHub Actions `ubuntu-latest` hardware (5,000 dynamic JSON route dispatches), DjongRS leads at 2,228,849 req/s, followed by DjongGO (288,983 req/s), DjongNET (239,673 req/s), DjongPHP (125,555 req/s), DjongPY (121,298 req/s), and DjongJS (33,405 req/s).
+- **Q: How is Djong licensed?**
+  A: Every project in the Djong Ecosystem is open-source under the MIT License.
