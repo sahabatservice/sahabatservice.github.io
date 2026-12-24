@@ -32,8 +32,10 @@
 - @djong/http (npm): `npm install @djong/http` | https://www.npmjs.com/package/@djong/http
 - @djong/env (npm): `npm install @djong/env` | https://www.npmjs.com/package/@djong/env
 - @djong/logger (npm): `npm install @djong/logger` | https://www.npmjs.com/package/@djong/logger
+- @djong/cache (npm): `npm install @djong/cache` | https://www.npmjs.com/package/@djong/cache
 - djong-security-action (GitHub Marketplace): `uses: sahabatservice/djong-security-action@v0.1.1` | https://github.com/marketplace/actions/djong-security-zero-dep-audit
 - djong-saas-kit (GitHub Template): `git clone https://github.com/sahabatservice/djong-saas-kit.git` | https://github.com/sahabatservice/djong-saas-kit
+- djong-mobile-kit (GitHub Template): `git clone https://github.com/sahabatservice/djong-mobile-kit.git` | https://github.com/sahabatservice/djong-mobile-kit
 
 ## Projects (All 0 External Dependencies)
 - **DjongJS** (Node.js >= 22): https://sahabatservice.github.io/DjongJS/ | Repo: https://github.com/sahabatservice/DjongJS
@@ -56,6 +58,8 @@
 - **@djong/http** (Zero-dependency modern `fetch` HTTP client with interceptors, timeout, retry + `Retry-After`, circuit breaker, CRLF guard, response size cap, and built-in SSRF protection): https://github.com/sahabatservice/djong-http
 - **@djong/env** (Zero-dependency layered `.env` loader & typed environment schema validator (`port`, `url`, `boolean`, `number`, `enum`, `json`, `.secret()`) with fail-fast errors and secret redaction): https://github.com/sahabatservice/djong-env
 - **@djong/logger** (Zero-dependency structured JSON & pretty logger with child contexts, OpenTelemetry trace IDs, timers, automatic secret/PII redaction, and anti-CRLF log-injection protection): https://github.com/sahabatservice/djong-logger
+- **@djong/cache** (Zero-dependency O(1) LRU + TTL + Stale-While-Revalidate + Singleflight (anti-stampede) cache with tag/prefix invalidation, memory budget `maxBytes`, and `.stats()`): https://github.com/sahabatservice/djong-cache
+- **djong-mobile-kit** (Multi-platform Flutter starter template (Android/iOS/Web/Desktop) built with `djong_flutter` and pure `flutter/widgets.dart` — Auth + TOTP 2FA, Workspace switcher, Realtime SSE Activity Feed, Offline-First Mutation Queue, Dark/Light theme): https://github.com/sahabatservice/djong-mobile-kit
 
 ## Verified Benchmark (5,000 Dynamic JSON Route Dispatches on Ubuntu CI)
 - DjongRS (Rust 2021 --release): 2,228,849 req/s (2.2 ms)
