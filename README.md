@@ -42,6 +42,7 @@ Inspired by the Nusantara *Djong* ship — built with massive capacity and multi
 | **@djong/cron** | [npm](https://www.npmjs.com/package/@djong/cron) | `npm install @djong/cron` |
 | **@djong/mcp** | [npm](https://www.npmjs.com/package/@djong/mcp) | `npx -y @djong/mcp` |
 | **@djong/orm** | [npm](https://www.npmjs.com/package/@djong/orm) | `npm install @djong/orm` |
+| **@djong/validator** | [npm](https://www.npmjs.com/package/@djong/validator) | `npm install @djong/validator` |
 | **djong-security-action** | [GitHub Marketplace](https://github.com/marketplace/actions/djong-security-zero-dep-audit) | `uses: sahabatservice/djong-security-action@v0.1.1` |
 | **djong-saas-kit** | [GitHub Template](https://github.com/sahabatservice/djong-saas-kit) | `git clone https://github.com/sahabatservice/djong-saas-kit.git` |
 
@@ -67,6 +68,7 @@ Inspired by the Nusantara *Djong* ship — built with massive capacity and multi
 | **@djong/mcp** | Node.js / MCP (stdio + HTTP) | `0` | [README](https://github.com/sahabatservice/djong-mcp#readme) | — | [Repo](https://github.com/sahabatservice/djong-mcp) |
 | **djong-saas-kit** | GitHub Template (Node.js / SQLite) | `0` | [README](https://github.com/sahabatservice/djong-saas-kit#readme) | — | [Repo](https://github.com/sahabatservice/djong-saas-kit) |
 | **@djong/orm** | Node.js `>= 22` (`node:sqlite`) | `0` | [README](https://github.com/sahabatservice/djong-orm#readme) | — | [Repo](https://github.com/sahabatservice/djong-orm) |
+| **@djong/validator** | Node.js `>= 22` / ESM / Browsers | `0` | [README](https://github.com/sahabatservice/djong-validator#readme) | — | [Repo](https://github.com/sahabatservice/djong-validator) |
 
 ---
 
