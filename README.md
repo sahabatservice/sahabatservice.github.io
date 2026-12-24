@@ -43,6 +43,9 @@ Inspired by the Nusantara *Djong* ship — built with massive capacity and multi
 | **@djong/mcp** | [npm](https://www.npmjs.com/package/@djong/mcp) | `npx -y @djong/mcp` |
 | **@djong/orm** | [npm](https://www.npmjs.com/package/@djong/orm) | `npm install @djong/orm` |
 | **@djong/validator** | [npm](https://www.npmjs.com/package/@djong/validator) | `npm install @djong/validator` |
+| **@djong/http** | [npm](https://www.npmjs.com/package/@djong/http) | `npm install @djong/http` |
+| **@djong/env** | [npm](https://www.npmjs.com/package/@djong/env) | `npm install @djong/env` |
+| **@djong/logger** | [npm](https://www.npmjs.com/package/@djong/logger) | `npm install @djong/logger` |
 | **djong-security-action** | [GitHub Marketplace](https://github.com/marketplace/actions/djong-security-zero-dep-audit) | `uses: sahabatservice/djong-security-action@v0.1.1` |
 | **djong-saas-kit** | [GitHub Template](https://github.com/sahabatservice/djong-saas-kit) | `git clone https://github.com/sahabatservice/djong-saas-kit.git` |
 
@@ -69,6 +72,9 @@ Inspired by the Nusantara *Djong* ship — built with massive capacity and multi
 | **djong-saas-kit** | GitHub Template (Node.js / SQLite) | `0` | [README](https://github.com/sahabatservice/djong-saas-kit#readme) | — | [Repo](https://github.com/sahabatservice/djong-saas-kit) |
 | **@djong/orm** | Node.js `>= 22` (`node:sqlite`) | `0` | [README](https://github.com/sahabatservice/djong-orm#readme) | — | [Repo](https://github.com/sahabatservice/djong-orm) |
 | **@djong/validator** | Node.js `>= 22` / ESM / Browsers | `0` | [README](https://github.com/sahabatservice/djong-validator#readme) | — | [Repo](https://github.com/sahabatservice/djong-validator) |
+| **@djong/http** | Node.js `>= 22` (`fetch`) | `0` | [README](https://github.com/sahabatservice/djong-http#readme) | — | [Repo](https://github.com/sahabatservice/djong-http) |
+| **@djong/env** | Node.js `>= 22` | `0` | [README](https://github.com/sahabatservice/djong-env#readme) | — | [Repo](https://github.com/sahabatservice/djong-env) |
+| **@djong/logger** | Node.js `>= 22` | `0` | [README](https://github.com/sahabatservice/djong-logger#readme) | — | [Repo](https://github.com/sahabatservice/djong-logger) |
 
 ---
 
