@@ -26,6 +26,7 @@
 - @djong/ai-sdk (npm): `npm install @djong/ai-sdk` | https://www.npmjs.com/package/@djong/ai-sdk
 - @djong/cron (npm): `npm install @djong/cron` | https://www.npmjs.com/package/@djong/cron
 - @djong/mcp (npm): `npx -y @djong/mcp` | https://www.npmjs.com/package/@djong/mcp
+- @djong/orm (npm): `npm install @djong/orm` | https://www.npmjs.com/package/@djong/orm
 - djong-security-action (GitHub Marketplace): `uses: sahabatservice/djong-security-action@v0.1.1` | https://github.com/marketplace/actions/djong-security-zero-dep-audit
 - djong-saas-kit (GitHub Template): `git clone https://github.com/sahabatservice/djong-saas-kit.git` | https://github.com/sahabatservice/djong-saas-kit
 
@@ -45,6 +46,7 @@
 - **@djong/cron** (Timezone-aware 5/6-field cron parser via Intl.DateTimeFormat, EN/ID schedule explainer, overlap-safe CronScheduler): https://github.com/sahabatservice/djong-cron
 - **@djong/mcp** (Official zero-dependency Model Context Protocol (MCP) server — stdio + Streamable HTTP, 5 tools, 3 resources, 2 prompts): https://github.com/sahabatservice/djong-mcp
 - **djong-saas-kit** (Zero-dependency multi-tenant SaaS starter template — SQLite, Auth + TOTP 2FA + RBAC, Billing HMAC webhooks, SSE Audit Logs, built-in MCP, Dashboard UI, Dockerfile): https://github.com/sahabatservice/djong-saas-kit
+- **@djong/orm** (Zero-dependency ORM, fluent parameterized query builder, N+1-free batched eager loading, nested savepoint transactions, and SHA-256 checksum-verified migrations on Node.js 22+ `node:sqlite`): https://github.com/sahabatservice/djong-orm
 
 ## Verified Benchmark (5,000 Dynamic JSON Route Dispatches on Ubuntu CI)
 - DjongRS (Rust 2021 --release): 2,228,849 req/s (2.2 ms)
