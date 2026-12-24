@@ -5,6 +5,9 @@
 ## Canonical Sites
 - Portal (English): https://sahabatservice.github.io/
 - Portal (Bahasa Indonesia): https://sahabatservice.github.io/id/
+- Engineering Comparison & Trade-offs (English): https://sahabatservice.github.io/comparison.html
+- Engineering Comparison & Trade-offs (Bahasa Indonesia): https://sahabatservice.github.io/id/comparison.html
+- @djong/ui Live Zero-Build Demo: https://sahabatservice.github.io/ui-demo.html
 - Full LLM Reference: https://sahabatservice.github.io/llms-full.txt
 - GitHub Organization / Author: https://github.com/sahabatservice
 

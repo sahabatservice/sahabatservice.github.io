@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <title>Engineering Comparison &amp; Trade-offs — Djong Ecosystem</title>
+  <meta name="description" content="Objective engineering comparison of Djong frameworks (DjongJS, DjongPY, DjongPHP, DjongNET, DjongGO, DjongRS) against Next.js, Express, NestJS, FastAPI, Django, Laravel, Symfony, ASP.NET Core, Gin, Fiber, Echo, Actix Web, and Axum." />
+  <link rel="canonical" href="https://sahabatservice.github.io/comparison.html" />
+  <link rel="alternate" hreflang="en" href="https://sahabatservice.github.io/comparison.html" />
+  <link rel="alternate" hreflang="id" href="https://sahabatservice.github.io/id/comparison.html" />
+  <link rel="alternate" hreflang="x-default" href="https://sahabatservice.github.io/comparison.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Djong Ecosystem" />
+  <meta property="og:title" content="Engineering Comparison &amp; Trade-offs — Djong Ecosystem" />
+  <meta property="og:description" content="Neutral technical comparison and decision matrix for choosing between zero-dependency Djong frameworks and established web frameworks across six languages." />
+  <meta property="og:url" content="https://sahabatservice.github.io/comparison.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Engineering Comparison &amp; Trade-offs — Djong Ecosystem" />
+  <meta name="twitter:description" content="Objective architectural trade-offs: Djong frameworks vs Next.js, Express, NestJS, FastAPI, Django, Laravel, Symfony, ASP.NET Core, Gin, Fiber, Echo, Actix Web, and Axum." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Engineering Comparison and Trade-offs: Djong Ecosystem vs Established Web Frameworks",
+    "description": "Objective architectural comparison of zero-dependency Djong frameworks against mainstream frameworks across JavaScript, Python, PHP, .NET, Go, and Rust.",
+    "url": "https://sahabatservice.github.io/comparison.html",
+    "inLanguage": "en",
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24",
+    "author": {
+      "@type": "Person",
+      "name": "sahabatservice",
+      "url": "https://github.com/sahabatservice"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Djong Ecosystem",
+      "url": "https://sahabatservice.github.io/"
+    },
+    "about": [
+      "DjongJS", "Next.js", "Express", "NestJS",
+      "DjongPY", "FastAPI", "Django",
+      "DjongPHP", "Laravel", "Symfony",
+      "DjongNET", "ASP.NET Core",
+      "DjongGO", "Gin", "Fiber", "Echo",
+      "DjongRS", "Actix Web", "Axum"
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --surface:#0f172a; --surface-alt:#131f33; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --heading:#f8fafc; --accent:#38bdf8; --code-bg:#1e293b; --code-fg:#7dd3fc; }
+    [data-theme="light"] { --bg:#f8fafc; --surface:#ffffff; --surface-alt:#f1f5f9; --border:#cbd5e1; --text:#1e293b; --muted:#475569; --heading:#0f172a; --accent:#0284c7; --code-bg:#e2e8f0; --code-fg:#0f172a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 72px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    header a.brand { display: inline-flex; align-items: center; text-decoration: none; }
+    header img { width: 240px; max-width: 100%; height: auto; display: block; }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill { padding: 6px 14px; border-radius: 999px; font-size: 13px; text-decoration: none; color: var(--muted); border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-family: inherit; }
+    .pill.active, .pill:hover { color: var(--accent); border-color: var(--accent); }
+    h1 { font-size: 30px; color: var(--heading); margin: 0 0 10px; letter-spacing: -0.02em; }
+    h2 { font-size: 20px; color: var(--heading); margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 16px; color: var(--heading); margin: 22px 0 8px; }
+    .lead { color: var(--muted); max-width: 820px; margin: 0 0 24px; font-size: 15.5px; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+    .toc a { font-size: 12.5px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--accent); text-decoration: none; }
+    .toc a:hover { border-color: var(--accent); text-decoration: underline; }
+    .note-box { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 0 0 28px; font-size: 14px; color: var(--text); }
+    .note-box strong { color: var(--heading); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+    th, td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); color: var(--heading); white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: none; }
+    td a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    td a:hover { text-decoration: underline; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .card h3 { margin: 0 0 10px; font-size: 15.5px; }
+    .card ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+    .card li { margin-bottom: 6px; }
+    .card li strong { color: var(--text); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code-bg); color: var(--code-fg); padding: 2px 6px; border-radius: 4px; font-size: 12.5px; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html" aria-label="Djong Ecosystem Home">
+        <img src="./assets/djong-ecosystem-logo.svg" alt="Djong Ecosystem" />
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="pill" href="./index.html">Portal</a>
+        <a class="pill active" href="./comparison.html" aria-current="page">Comparison</a>
+        <a class="pill" href="./ui-demo.html">@djong/ui Demo</a>
+        <a class="pill" href="./id/comparison.html">Bahasa Indonesia</a>
+        <button type="button" class="pill" id="theme-toggle" aria-label="Toggle color theme">Light Mode</button>
+        <a class="pill" href="https://github.com/sahabatservice" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Engineering Comparison &amp; Trade-offs</h1>
+      <p class="lead">
+        An objective technical comparison between the six zero-dependency Djong frameworks and established web frameworks in each language ecosystem.
+        Every architectural choice involves trade-offs: Djong prioritizes zero external dependencies, uniform cross-language primitives, and auditable source code,
+        whereas established frameworks prioritize ecosystem breadth, specialized integrations, and long-term industry adoption.
+      </p>
+
+      <div class="toc" aria-label="Jump to section">
+        <a href="#js">DjongJS vs Next.js / Express / NestJS</a>
+        <a href="#py">DjongPY vs FastAPI / Django</a>
+        <a href="#php">DjongPHP vs Laravel / Symfony</a>
+        <a href="#net">DjongNET vs ASP.NET Core</a>
+        <a href="#go">DjongGO vs Gin / Fiber / Echo</a>
+        <a href="#rs">DjongRS vs Actix Web / Axum</a>
+        <a href="#matrix">Decision Matrix</a>
+      </div>
+
+      <div class="note-box">
+        <strong>Baseline Constraint:</strong> All six Djong frameworks strictly enforce <code>0</code> third-party runtime dependencies.
+        This eliminates transitive supply-chain churn and simplifies security audits, but means Djong does not bundle native drivers for external databases (such as PostgreSQL wire protocols),
+        full-featured ORMs, or third-party plugin marketplaces.
+      </div>
+
+      <h2 id="js">1. JavaScript / Node.js: DjongJS vs Next.js, Express, NestJS</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>DjongJS</th>
+              <th>Next.js</th>
+              <th>Express</th>
+              <th>NestJS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Runtime Dependencies</strong></td>
+              <td><code>0</code> (Node.js 22+ stdlib, <code>node:sqlite</code>)</td>
+              <td>Large dependency tree (React, SWC/Turbopack, webpack)</td>
+              <td>Moderate (~30 transitive packages)</td>
+              <td>Large (RxJS, reflect-metadata, Express/Fastify adapter)</td>
+            </tr>
+            <tr>
+              <td><strong>Build Step</strong></td>
+              <td>Optional / none required (native ESM)</td>
+              <td>Required (compiler, bundler, RSC pipeline)</td>
+              <td>None (optional for TypeScript)</td>
+              <td>Required (TypeScript decorator compilation)</td>
+            </tr>
+            <tr>
+              <td><strong>Built-in Scope</strong></td>
+              <td>Router, RPC, Signals, SQLite, Auth + TOTP, RBAC, SSE/WS, CSP/SSRF, MCP</td>
+              <td>SSR/SSG/ISR, React Server Components, App Router, Image/Font optimization</td>
+              <td>Minimal HTTP routing and middleware pipeline</td>
+              <td>DI container, modular controllers, GraphQL, microservices, OpenAPI</td>
+            </tr>
+            <tr>
+              <td><strong>Ecosystem &amp; Hiring</strong></td>
+              <td>Small, self-contained</td>
+              <td>Very large; standard for React full-stack apps</td>
+              <td>Ubiquitous middleware catalog</td>
+              <td>Strong enterprise TypeScript adoption</td>
+            </tr>
+            <tr>
+              <td><strong>Primary Trade-off</strong></td>
+              <td>No React/JSX ecosystem; requires Node.js 22+; smaller community</td>
+              <td>Heavy toolchain, frequent major paradigm shifts, vendor-coupled features</td>
+              <td>Security headers, validation, auth, and structure must be assembled manually</td>
+              <td>High boilerplate and abstraction overhead for small services</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="py">2. Python: DjongPY vs FastAPI, Django</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>DjongPY</th>
+              <th>FastAPI</th>
+              <th>Django</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Runtime Dependencies</strong></td>
+              <td><code>0</code> (Python 3.11+ stdlib, <code>sqlite3</code>)</td>
+              <td>Starlette, Pydantic v2 (Rust core), Uvicorn/Hypercorn</td>
+              <td><code>asgiref</code>, <code>sqlparse</code> (plus database drivers for Postgres/MySQL)</td>
+            </tr>
+            <tr>
+              <td><strong>Server Protocol</strong></td>
+              <td>Built-in HTTP server + ASGI 3.0 callable</td>
+              <td>ASGI 3.0 (requires external ASGI server)</td>
+              <td>WSGI and ASGI</td>
+            </tr>
+            <tr>
+              <td><strong>Validation &amp; Docs</strong></td>
+              <td>Built-in schema validation + RPC + MCP</td>
+              <td>Pydantic type-driven validation + automatic OpenAPI/Swagger UI</td>
+              <td>Django Forms / Model validation (DRF or Ninja for OpenAPI)</td>
+            </tr>
+            <tr>
+              <td><strong>Database &amp; Admin</strong></td>
+              <td>Native SQLite helpers; no full ORM or auto-admin</td>
+              <td>Bring your own (SQLAlchemy, Tortoise, SQLModel)</td>
+              <td>Mature ORM, schema migrations, and generated Admin UI</td>
+            </tr>
+            <tr>
+              <td><strong>Primary Trade-off</strong></td>
+              <td>No Pydantic-grade static OpenAPI generation or relational migration engine</td>
+              <td>Requires assembling auth, admin, ORM, and migrations from separate packages</td>
+              <td>Heavier synchronous heritage; larger footprint for small microservices</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="php">3. PHP: DjongPHP vs Laravel, Symfony</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>DjongPHP</th>
+              <th>Laravel</th>
+              <th>Symfony</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Runtime Dependencies</strong></td>
+              <td><code>0</code> Composer packages (built-in PSR-4 autoloader)</td>
+              <td>Large Composer graph (Symfony components, Carbon, Monolog, etc.)</td>
+              <td>Modular Composer packages (Flex recipes)</td>
+            </tr>
+            <tr>
+              <td><strong>Architecture</strong></td>
+              <td>Lightweight request handler, RPC, SQLite, RBAC, TOTP, Webhooks, MCP</td>
+              <td>Opinionated MVC, Eloquent Active Record ORM, Facades, Blade</td>
+              <td>Decoupled DI container, HttpKernel, Doctrine ORM integration, Twig</td>
+            </tr>
+            <tr>
+              <td><strong>Ecosystem</strong></td>
+              <td>Minimal, single-package deployment</td>
+              <td>Very large (Horizon, Nova, Cashier, Filament, Livewire)</td>
+              <td>Enterprise-grade reusable components and long-term support (LTS)</td>
+            </tr>
+            <tr>
+              <td><strong>Primary Trade-off</strong></td>
+              <td>No Eloquent/Doctrine ORM, no Blade/Twig template ecosystem, no Forge/Vapor tooling</td>
+              <td>Heavy vendor directory, magic abstractions, frequent package updates</td>
+              <td>Steeper configuration curve and verbose setup for small apps</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="net">4. C# / .NET: DjongNET vs ASP.NET Core</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>DjongNET</th>
+              <th>ASP.NET Core</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Runtime Dependencies</strong></td>
+              <td><code>0</code> NuGet packages (pure .NET 9 BCL)</td>
+              <td>Microsoft.AspNetCore shared framework + NuGet ecosystem (EF Core, Identity, etc.)</td>
+            </tr>
+            <tr>
+              <td><strong>HTTP Transport</strong></td>
+              <td>Built-in BCL HTTP listener &amp; in-process pipeline</td>
+              <td>Kestrel (production-grade HTTP/1.1, HTTP/2, HTTP/3, TLS, Native AOT)</td>
+            </tr>
+            <tr>
+              <td><strong>Built-in Scope</strong></td>
+              <td>Router, RPC, DjongDB, Auth + TOTP, RBAC, SSE/WS, Telemetry, MCP</td>
+              <td>Minimal APIs, MVC, Razor/Blazor, SignalR, gRPC, OpenTelemetry, Identity</td>
+            </tr>
+            <tr>
+              <td><strong>Primary Trade-off</strong></td>
+              <td>Not a replacement for Kestrel under internet-facing HTTP/2+3 workloads; no EF Core migrations</td>
+              <td>Heavier configuration surface and NuGet dependency graph for small internal tools</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="go">5. Go: DjongGO vs Gin, Fiber, Echo</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>DjongGO</th>
+              <th>Gin</th>
+              <th>Fiber</th>
+              <th>Echo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>External Modules</strong></td>
+              <td><code>0</code> (pure Go 1.23+ stdlib)</td>
+              <td>~25+ transitive modules</td>
+              <td>Built on <code>fasthttp</code> + external modules</td>
+              <td>Small set of external modules</td>
+            </tr>
+            <tr>
+              <td><strong><code>net/http</code> Compatibility</strong></td>
+              <td>Full <code>http.Handler</code> compatibility</td>
+              <td>Compatible via wrapper</td>
+              <td>Incompatible (uses <code>fasthttp</code>, no HTTP/2 stdlib)</td>
+              <td>Full <code>net/http</code> compatibility</td>
+            </tr>
+            <tr>
+              <td><strong>Built-in Scope</strong></td>
+              <td>Router, RPC, Auth + TOTP, RBAC, Queue, SSE/WS, CSP/SSRF, MCP</td>
+              <td>Fast radix router, JSON binding, validator</td>
+              <td>Express-like API, high raw throughput</td>
+              <td>Router, middleware suite, auto-TLS</td>
+            </tr>
+            <tr>
+              <td><strong>Primary Trade-off</strong></td>
+              <td>Embedded storage only (DjongDB) unless user adds external SQL drivers; smaller community</td>
+              <td>Adds third-party dependencies for features Go 1.22+ stdlib partially covers</td>
+              <td>Non-standard HTTP types break standard middleware and HTTP/2</td>
+              <td>Auth, TOTP, webhooks, and RPC require separate libraries</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="rs">6. Rust: DjongRS vs Actix Web, Axum</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>DjongRS</th>
+              <th>Actix Web</th>
+              <th>Axum</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>External Crates</strong></td>
+              <td><code>0</code> (pure Rust 2021 <code>std</code>)</td>
+              <td>150+ crates in dependency tree</td>
+              <td>100+ crates (Tokio, Hyper, Tower, Serde)</td>
+            </tr>
+            <tr>
+              <td><strong>Concurrency Model</strong></td>
+              <td>Standard library threads / synchronous I/O</td>
+              <td>Actor-inspired async runtime (Actix + Tokio)</td>
+              <td>Async I/O on Tokio + Hyper + Tower middleware</td>
+            </tr>
+            <tr>
+              <td><strong>Compile Time &amp; Audit</strong></td>
+              <td>Very fast clean builds; entire source auditable in minutes</td>
+              <td>Longer initial compile times; large crate audit surface</td>
+              <td>Moderate-to-long initial builds; depends on Tokio/Tower ecosystem</td>
+            </tr>
+            <tr>
+              <td><strong>Protocol Support</strong></td>
+              <td>HTTP/1.1, SSE, WebSocket (RFC 6455), RPC, MCP</td>
+              <td>HTTP/1.1, HTTP/2, TLS (rustls/openssl), WebSocket</td>
+              <td>HTTP/1.1, HTTP/2, HTTP/3 (via extensions), Tower ecosystem</td>
+            </tr>
+            <tr>
+              <td><strong>Primary Trade-off</strong></td>
+              <td>No async I/O runtime (Tokio), no native TLS termination or HTTP/2 (place behind a reverse proxy like Nginx/Caddy in production)</td>
+              <td>Complex type signatures and heavy crate graph</td>
+              <td>Requires assembling auth, serialization, and security middleware from multiple crates</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="matrix">7. Decision Matrix: When to Choose Djong vs Established Frameworks</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scenario / Requirement</th>
+              <th>Recommended Choice</th>
+              <th>Engineering Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Strict zero-dependency or air-gapped environments (compliance, gov, defense, audited appliances)</td>
+              <td><strong>Djong</strong></td>
+              <td>Zero third-party packages eliminates transitive CVE triage and offline mirror complexity.</td>
+            </tr>
+            <tr>
+              <td>Polyglot teams wanting identical RPC, Auth, Security, and MCP conventions across languages</td>
+              <td><strong>Djong</strong></td>
+              <td>Shared primitives across JS, Python, PHP, .NET, Go, and Rust reduce context switching.</td>
+            </tr>
+            <tr>
+              <td>Internal tools, local-first services, CLI companions, or MCP-enabled AI backends</td>
+              <td><strong>Djong</strong></td>
+              <td>Batteries-included security defaults, SQLite/DjongDB, and native MCP server with minimal setup.</td>
+            </tr>
+            <tr>
+              <td>Complex relational domain models requiring schema migrations, ORM relations, and admin panels</td>
+              <td><strong>Established</strong> (Django, Laravel, ASP.NET Core + EF Core)</td>
+              <td>Mature ORMs and migration pipelines save substantial engineering effort on complex schemas.</td>
+            </tr>
+            <tr>
+              <td>Large React / TypeScript frontend applications with SSR, RSC, and rich third-party UI ecosystems</td>
+              <td><strong>Established</strong> (Next.js)</td>
+              <td>Deep integration with React, bundlers, edge CDNs, and existing component libraries.</td>
+            </tr>
+            <tr>
+              <td>High-concurrency internet-facing edge APIs requiring native HTTP/2, HTTP/3, gRPC, or async Rust/Kestrel</td>
+              <td><strong>Established</strong> (Axum, Actix Web, ASP.NET Core, Go + reverse proxy)</td>
+              <td>Production-hardened async I/O engines and native TLS/HTTP2+3 stacks handle extreme network concurrency directly.</td>
+            </tr>
+            <tr>
+              <td>Large teams hiring for immediate framework familiarity and third-party SaaS plugins</td>
+              <td><strong>Established</strong></td>
+              <td>Mainstream frameworks provide larger talent pools, commercial support, and turnkey integrations.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Where Djong Excels</h3>
+          <ul>
+            <li><strong>Zero supply-chain surface:</strong> No lockfile sprawl, no transitive package hijacking, deterministic builds.</li>
+            <li><strong>Secure-by-default baseline:</strong> SSRF guards, CSP nonces, HSTS, token revocation, login lockout, and secret redaction built in.</li>
+            <li><strong>Cross-language parity:</strong> Move between JS, Python, PHP, .NET, Go, and Rust without relearning routing, RPC, or MCP patterns.</li>
+            <li><strong>Fast onboarding &amp; full auditability:</strong> Every line of framework code can be read and verified without navigating hundreds of packages.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Where Established Frameworks Excel</h3>
+          <ul>
+            <li><strong>Ecosystem depth:</strong> Thousands of battle-tested adapters for databases, queues, payment gateways, and observability vendors.</li>
+            <li><strong>Mature ORMs &amp; migrations:</strong> Eloquent, Doctrine, Django ORM, SQLAlchemy, and EF Core handle complex relational workloads.</li>
+            <li><strong>Protocol &amp; runtime scale:</strong> Native HTTP/2, HTTP/3, gRPC, and async I/O runtimes like Kestrel and Tokio/Hyper.</li>
+            <li><strong>Community &amp; hiring:</strong> Extensive documentation, Stack Overflow coverage, and established enterprise support contracts.</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span>MIT License &mdash; Copyright (c) 2026 sahabatservice</span>
+      <span>
+        <a href="./index.html">Portal</a> &middot;
+        <a href="./ui-demo.html">@djong/ui Demo</a> &middot;
+        <a href="https://github.com/sahabatservice">github.com/sahabatservice</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var root = document.documentElement;
+      btn.addEventListener('click', function () {
+        var isLight = root.getAttribute('data-theme') === 'light';
+        if (isLight) {
+          root.removeAttribute('data-theme');
+          btn.textContent = 'Light Mode';
+        } else {
+          root.setAttribute('data-theme', 'light');
+          btn.textContent = 'Dark Mode';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

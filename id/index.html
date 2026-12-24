@@ -23,7 +23,7 @@
     .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 72px; }
     header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
     header img { width: 260px; max-width: 100%; height: auto; display: block; }
-    .lang-nav { display: flex; gap: 8px; }
+    .lang-nav { display: flex; gap: 8px; flex-wrap: wrap; }
     .pill { padding: 6px 14px; border-radius: 999px; font-size: 13px; text-decoration: none; color: var(--muted); border: 1px solid var(--border); background: var(--surface); }
     .pill.active, .pill:hover { color: var(--accent); border-color: rgba(56,189,248,0.5); }
     h1 { font-size: 30px; color: var(--heading); margin: 0 0 10px; letter-spacing: -0.02em; }
@@ -55,9 +55,11 @@
   <div class="wrap">
     <header>
       <img src="../assets/djong-ecosystem-logo.svg" alt="Ekosistem Djong" />
-      <nav class="lang-nav" aria-label="Bahasa">
+      <nav class="lang-nav" aria-label="Navigasi utama">
         <a class="pill" href="../index.html">English</a>
         <a class="pill active" href="./index.html" aria-current="page">Bahasa Indonesia</a>
+        <a class="pill" href="./comparison.html">Perbandingan</a>
+        <a class="pill" href="../ui-demo.html">Demo @djong/ui</a>
         <a class="pill" href="https://github.com/sahabatservice" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </header>
@@ -195,6 +197,7 @@
           <div class="card-head"><strong>@djong/ui</strong><span class="badge">Web Components</span></div>
           <p>Koleksi 8 Web Components headless dan aksesibel zero-dependency (<code>dialog</code>, <code>drawer</code>, <code>tabs</code>, <code>toast</code>, <code>command</code>, <code>table</code>, <code>combobox</code>, <code>form</code>).</p>
           <div class="links">
+            <a href="../ui-demo.html">Demo Langsung</a>
             <a href="https://www.npmjs.com/package/@djong/ui">npm</a>
             <a href="https://github.com/sahabatservice/djong-ui">Repositori</a>
           </div>

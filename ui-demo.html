@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <title>@djong/ui — Live Zero-Build Web Components Demo</title>
+  <meta name="description" content="Interactive zero-build browser showcase of @djong/ui: eight zero-dependency, accessible, SSR-safe Web Components loaded directly via native ES modules." />
+  <link rel="canonical" href="https://sahabatservice.github.io/ui-demo.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Djong Ecosystem" />
+  <meta property="og:title" content="@djong/ui — Live Zero-Build Web Components Demo" />
+  <meta property="og:description" content="Try all 8 @djong/ui Web Components (dialog, drawer, tabs, toast, command, table, combobox, form) live in the browser with zero bundler and zero CDN dependencies." />
+  <meta property="og:url" content="https://sahabatservice.github.io/ui-demo.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="@djong/ui — Live Zero-Build Web Components Demo" />
+  <meta name="twitter:description" content="Live zero-build showcase of @djong/ui Web Components running directly from local ES modules." />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 24px 72px;
+      background: var(--djong-bg, #0f172a);
+      color: var(--djong-fg, #f8fafc);
+      font-family: var(--djong-font-sans, system-ui, -apple-system, Segoe UI, Roboto, sans-serif);
+      line-height: 1.6;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--djong-border, #334155);
+      margin-bottom: 28px;
+    }
+    .topbar a.brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .topbar img {
+      width: 220px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      text-decoration: none;
+      color: var(--djong-fg-muted, #94a3b8);
+      border: 1px solid var(--djong-border, #334155);
+      background: var(--djong-bg-subtle, #1e293b);
+    }
+    .pill.active, .pill:hover {
+      color: var(--djong-info, #38bdf8);
+      border-color: var(--djong-info, #38bdf8);
+    }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--djong-fg-muted, #94a3b8);
+      font-size: 14.5px;
+      max-width: 680px;
+    }
+    section {
+      margin-bottom: 24px;
+      padding: 20px;
+      border: 1px solid var(--djong-border, #334155);
+      border-radius: var(--djong-radius, 8px);
+      background: var(--djong-bg-subtle, #1e293b);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 16.5px;
+    }
+    .section-note {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--djong-fg-muted, #94a3b8);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    button.btn {
+      appearance: none;
+      border: 1px solid var(--djong-border-strong, #475569);
+      background: var(--djong-bg, #0f172a);
+      color: var(--djong-fg, #f8fafc);
+      border-radius: var(--djong-radius-sm, 5px);
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    button.btn:hover {
+      background: var(--djong-bg-muted, #334155);
+    }
+    button.btn-primary {
+      background: var(--djong-accent, #f8fafc);
+      color: var(--djong-accent-fg, #0f172a);
+      border-color: var(--djong-accent, #f8fafc);
+      font-weight: 500;
+    }
+    button.btn-primary:hover {
+      opacity: 0.92;
+      background: var(--djong-accent, #f8fafc);
+    }
+    .field {
+      margin-bottom: 14px;
+      max-width: 440px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--djong-border-strong, #475569);
+      border-radius: var(--djong-radius-sm, 5px);
+      background: var(--djong-bg, #0f172a);
+      color: var(--djong-fg, #f8fafc);
+      font: inherit;
+      font-size: 0.875rem;
+    }
+    .field input[aria-invalid="true"] {
+      border-color: var(--djong-danger, #ef4444);
+    }
+    .error-msg {
+      color: var(--djong-danger, #ef4444);
+      font-size: 0.78rem;
+      margin-top: 4px;
+    }
+    code {
+      font-family: var(--djong-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+      font-size: 0.85em;
+      background: var(--djong-bg-muted, #334155);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      border-radius: var(--djong-radius-sm, 5px);
+      border: 1px solid var(--djong-border, #334155);
+      background: var(--djong-bg, #0f172a);
+      font-family: var(--djong-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+    }
+    .status-chip {
+      font-size: 13px;
+      color: var(--djong-fg-muted, #94a3b8);
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--djong-border, #334155);
+      color: var(--djong-fg-muted, #94a3b8);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a {
+      color: var(--djong-info, #38bdf8);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="Djong Ecosystem Home">
+        <img src="./assets/djong-ecosystem-logo.svg" alt="Djong Ecosystem" />
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="pill" href="./index.html">Portal</a>
+        <a class="pill" href="./comparison.html">Comparison</a>
+        <a class="pill active" href="./ui-demo.html" aria-current="page">@djong/ui Demo</a>
+        <a class="pill" href="https://www.npmjs.com/package/@djong/ui" target="_blank" rel="noopener noreferrer">npm</a>
+        <a class="pill" href="https://github.com/sahabatservice/djong-ui" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <h1>@djong/ui Live Showcase</h1>
+          <p class="subtitle">
+            Eight zero-dependency, accessible, SSR-safe Web Components loaded directly from local ES modules (<code>./assets/djong-ui/index.js</code>) with no bundler and no external CDN.
+            Press <code>Ctrl+K</code> or <code>Cmd+K</code> at any time to open the command palette.
+          </p>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" id="btn-theme">Switch to Light Mode</button>
+          <button type="button" class="btn btn-primary" id="btn-cmd">Command Palette (Ctrl+K)</button>
+        </div>
+      </div>
+
+      <section>
+        <h2>1. Dialog, Drawer, and Toast</h2>
+        <p class="section-note">
+          Native <code>&lt;dialog&gt;</code> modals, directional slide-over drawers with focus traps, and ARIA live-region toast notifications.
+        </p>
+        <div class="row">
+          <button type="button" class="btn" id="btn-dialog">Open Dialog</button>
+          <button type="button" class="btn" id="btn-drawer-right">Right Drawer</button>
+          <button type="button" class="btn" id="btn-drawer-left">Left Drawer</button>
+          <button type="button" class="btn" id="btn-drawer-bottom">Bottom Drawer</button>
+          <button type="button" class="btn" id="btn-toast-success">Success Toast</button>
+          <button type="button" class="btn" id="btn-toast-error">Error Toast</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>2. Tabs (ARIA Roving Tabindex)</h2>
+        <p class="section-note">
+          Keyboard navigable with Left/Right Arrow, Home, and End keys.
+        </p>
+        <djong-tabs value="overview">
+          <button slot="tab" data-tab="overview">Overview</button>
+          <button slot="tab" data-tab="tokens">Design Tokens</button>
+          <button slot="tab" data-tab="ssr">SSR Safety</button>
+
+          <div slot="panel" data-panel="overview">
+            Standard Custom Elements with Shadow DOM encapsulation and zero runtime dependencies. Works in static HTML, Djong backends, React, Vue, or Svelte.
+          </div>
+          <div slot="panel" data-panel="tokens">
+            All surfaces, borders, text colors, radii, and focus rings read CSS custom properties prefixed with <code>--djong-*</code>. Calling <code>theme('dark')</code> or <code>theme('light')</code> updates every component atomically.
+          </div>
+          <div slot="panel" data-panel="ssr">
+            Every module guards <code>HTMLElement</code> and <code>customElements</code> so headless primitives (<code>fuzzyFilter</code>, <code>sortRows</code>, <code>toCsv</code>, <code>validateFields</code>) execute cleanly in Node.js.
+          </div>
+        </djong-tabs>
+      </section>
+
+      <section>
+        <h2>3. Combobox (Searchable Select)</h2>
+        <p class="section-note">
+          Fuzzy-filtered autocomplete listbox with keyboard navigation and <code>djong-change</code> custom events.
+        </p>
+        <div class="row">
+          <djong-combobox id="demo-combobox" label="Target Runtime" placeholder="Search runtimes..." value="node22">
+            <option value="node22">Node.js 22 LTS (DjongJS)</option>
+            <option value="python311">Python 3.11+ (DjongPY)</option>
+            <option value="php81">PHP 8.1+ (DjongPHP)</option>
+            <option value="dotnet9">.NET 9 SDK (DjongNET)</option>
+            <option value="go123">Go 1.23+ (DjongGO)</option>
+            <option value="rust2021">Rust 2021 (DjongRS)</option>
+          </djong-combobox>
+          <span class="status-chip" id="combobox-output">Selected: node22</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>4. Data Table (Sort, Filter, Paginate, CSV Export)</h2>
+        <p class="section-note">
+          Click column headers to sort, filter rows live, paginate, or export RFC 4180 CSV directly from the browser.
+        </p>
+        <djong-table id="demo-table" page-size="4" caption="@djong/ui Component Inventory"></djong-table>
+      </section>
+
+      <section>
+        <h2>5. Declarative Form Validation</h2>
+        <p class="section-note">
+          Validates native HTML constraints with inline <code>aria-invalid</code> state and emits <code>djong-submit</code> when valid.
+        </p>
+        <djong-form id="demo-form">
+          <form>
+            <div class="field">
+              <label for="f-name">Project Name</label>
+              <input id="f-name" name="name" type="text" required minlength="3" placeholder="djong-app" />
+              <div class="error-msg" data-error-for="name" hidden></div>
+            </div>
+            <div class="field">
+              <label for="f-email">Maintainer Email</label>
+              <input id="f-email" name="email" type="email" required placeholder="dev@example.com" />
+              <div class="error-msg" data-error-for="email" hidden></div>
+            </div>
+            <div class="field">
+              <label for="f-url">Repository URL</label>
+              <input id="f-url" name="repo" type="url" placeholder="https://github.com/sahabatservice/djong-ui" />
+              <div class="error-msg" data-error-for="repo" hidden></div>
+            </div>
+            <div class="row">
+              <button type="submit" class="btn btn-primary">Validate and Submit</button>
+              <button type="button" class="btn" id="btn-form-reset">Reset</button>
+            </div>
+          </form>
+        </djong-form>
+      </section>
+
+      <section>
+        <h2>6. Zero-Build Usage</h2>
+        <pre><code>npm install @djong/ui
+
+&lt;script type="module"&gt;
+  import { registerAll, theme, toast } from '@djong/ui';
+  registerAll();
+  theme('dark');
+  toast.info('Ready with zero external dependencies.');
+&lt;/script&gt;</code></pre>
+      </section>
+    </main>
+
+    <footer>
+      <span>MIT License &mdash; Copyright (c) 2026 sahabatservice</span>
+      <span>
+        <a href="./index.html">Portal</a> &middot;
+        <a href="./comparison.html">Comparison</a> &middot;
+        <a href="https://www.npmjs.com/package/@djong/ui" target="_blank" rel="noopener noreferrer">npm (@djong/ui)</a>
+      </span>
+    </footer>
+  </div>
+
+  <djong-dialog id="demo-dialog" label="Confirm Deployment">
+    <p>Deploy version <code>0.1.0</code> with zero external dependencies? This action can be rolled back at any time.</p>
+    <div slot="footer">
+      <button type="button" class="btn" id="btn-dialog-cancel">Cancel</button>
+      <button type="button" class="btn btn-primary" id="btn-dialog-confirm">Confirm</button>
+    </div>
+  </djong-dialog>
+
+  <djong-drawer id="demo-drawer" label="Inspector Panel" placement="right">
+    <p>Slide-over drawer supporting <code>left</code>, <code>right</code>, and <code>bottom</code> placements with focus trapping and Escape key dismissal.</p>
+    <div slot="footer">
+      <button type="button" class="btn" id="btn-drawer-close">Close</button>
+    </div>
+  </djong-drawer>
+
+  <djong-command id="demo-command" placeholder="Search commands..."></djong-command>
+
+  <script type="module">
+    import { registerAll, theme, toast } from './assets/djong-ui/index.js';
+
+    registerAll();
+    let currentTheme = 'dark';
+    theme(currentTheme);
+
+    const themeBtn = document.getElementById('btn-theme');
+    themeBtn.addEventListener('click', () => {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      theme(currentTheme);
+      themeBtn.textContent = currentTheme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+      toast.info(`Switched theme to ${currentTheme}.`, { title: 'Theme updated' });
+    });
+
+    const dialog = document.getElementById('demo-dialog');
+    document.getElementById('btn-dialog').addEventListener('click', () => dialog.showModal());
+    document.getElementById('btn-dialog-cancel').addEventListener('click', () => dialog.close('cancel'));
+    document.getElementById('btn-dialog-confirm').addEventListener('click', () => {
+      dialog.close('confirm');
+      toast.success('Deployment confirmed.', { title: 'Dialog' });
+    });
+
+    const drawer = document.getElementById('demo-drawer');
+    document.getElementById('btn-drawer-right').addEventListener('click', () => { drawer.placement = 'right'; drawer.show(); });
+    document.getElementById('btn-drawer-left').addEventListener('click', () => { drawer.placement = 'left'; drawer.show(); });
+    document.getElementById('btn-drawer-bottom').addEventListener('click', () => { drawer.placement = 'bottom'; drawer.show(); });
+    document.getElementById('btn-drawer-close').addEventListener('click', () => drawer.close());
+
+    document.getElementById('btn-toast-success').addEventListener('click', () => {
+      toast.success('All checks passed with 0 external dependencies.', { title: 'Build Complete' });
+    });
+    document.getElementById('btn-toast-error').addEventListener('click', () => {
+      toast.error('Connection to upstream timed out.', { title: 'Network Error' });
+    });
+
+    const command = document.getElementById('demo-command');
+    command.setItems([
+      { id: 'theme', label: 'Toggle Light / Dark Theme', group: 'Appearance', shortcut: 'T', action: () => themeBtn.click() },
+      { id: 'dialog', label: 'Open Confirm Dialog', group: 'Components', action: () => dialog.showModal() },
+      { id: 'drawer', label: 'Open Right Drawer', group: 'Components', action: () => { drawer.placement = 'right'; drawer.show(); } },
+      { id: 'csv', label: 'Export Table as CSV', group: 'Data', action: () => document.getElementById('demo-table').exportCsv('djong-ui-components.csv') },
+      { id: 'toast', label: 'Show Info Toast', group: 'Notifications', action: () => toast.info('Triggered from command palette.') },
+      { id: 'comparison', label: 'Open Engineering Comparison', group: 'Navigation', action: () => { window.location.href = './comparison.html'; } },
+      { id: 'portal', label: 'Back to Djong Portal', group: 'Navigation', action: () => { window.location.href = './index.html'; } }
+    ]);
+    document.getElementById('btn-cmd').addEventListener('click', () => command.show());
+
+    const combobox = document.getElementById('demo-combobox');
+    const comboOut = document.getElementById('combobox-output');
+    combobox.addEventListener('djong-change', (e) => {
+      comboOut.textContent = `Selected: ${e.detail.value}`;
+    });
+
+    const table = document.getElementById('demo-table');
+    table.columns = [
+      { key: 'name', label: 'Component' },
+      { key: 'tag', label: 'Tag Name' },
+      { key: 'deps', label: 'Dependencies' },
+      { key: 'aria', label: 'ARIA Pattern' }
+    ];
+    table.rows = [
+      { name: 'Dialog', tag: '<djong-dialog>', deps: 0, aria: 'Native dialog modal' },
+      { name: 'Drawer', tag: '<djong-drawer>', deps: 0, aria: 'Dialog with focus trap' },
+      { name: 'Tabs', tag: '<djong-tabs>', deps: 0, aria: 'Tablist roving tabindex' },
+      { name: 'Toast', tag: '<djong-toast>', deps: 0, aria: 'ARIA live region' },
+      { name: 'Command', tag: '<djong-command>', deps: 0, aria: 'Combobox listbox' },
+      { name: 'Table', tag: '<djong-table>', deps: 0, aria: 'Sortable grid table' },
+      { name: 'Combobox', tag: '<djong-combobox>', deps: 0, aria: 'Autocomplete listbox' },
+      { name: 'Form', tag: '<djong-form>', deps: 0, aria: 'Inline aria-invalid' }
+    ];
+
+    const form = document.getElementById('demo-form');
+    form.addEventListener('djong-submit', (e) => {
+      toast.success(`Validated payload for "${e.detail.values.name}".`, { title: 'Form Valid' });
+    });
+    document.getElementById('btn-form-reset').addEventListener('click', () => form.reset());
+  </script>
+</body>
+</html>

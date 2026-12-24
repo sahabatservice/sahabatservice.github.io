@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <title>Perbandingan Teknis &amp; Trade-off — Ekosistem Djong</title>
+  <meta name="description" content="Perbandingan teknis objektif framework Djong (DjongJS, DjongPY, DjongPHP, DjongNET, DjongGO, DjongRS) terhadap Next.js, Express, NestJS, FastAPI, Django, Laravel, Symfony, ASP.NET Core, Gin, Fiber, Echo, Actix Web, dan Axum." />
+  <link rel="canonical" href="https://sahabatservice.github.io/id/comparison.html" />
+  <link rel="alternate" hreflang="en" href="https://sahabatservice.github.io/comparison.html" />
+  <link rel="alternate" hreflang="id" href="https://sahabatservice.github.io/id/comparison.html" />
+  <link rel="alternate" hreflang="x-default" href="https://sahabatservice.github.io/comparison.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Ekosistem Djong" />
+  <meta property="og:title" content="Perbandingan Teknis &amp; Trade-off — Ekosistem Djong" />
+  <meta property="og:description" content="Perbandingan arsitektur netral dan matriks keputusan untuk memilih antara framework zero-dependency Djong dan framework web mapan di enam bahasa pemrograman." />
+  <meta property="og:url" content="https://sahabatservice.github.io/id/comparison.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Perbandingan Teknis &amp; Trade-off — Ekosistem Djong" />
+  <meta name="twitter:description" content="Trade-off arsitektur objektif: framework Djong vs Next.js, Express, NestJS, FastAPI, Django, Laravel, Symfony, ASP.NET Core, Gin, Fiber, Echo, Actix Web, dan Axum." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Perbandingan Teknis dan Trade-off: Ekosistem Djong vs Framework Web Mapan",
+    "description": "Perbandingan arsitektur objektif antara framework zero-dependency Djong dan framework utama pada ekosistem JavaScript, Python, PHP, .NET, Go, dan Rust.",
+    "url": "https://sahabatservice.github.io/id/comparison.html",
+    "inLanguage": "id",
+    "datePublished": "2026-12-24",
+    "dateModified": "2026-12-24",
+    "author": {
+      "@type": "Person",
+      "name": "sahabatservice",
+      "url": "https://github.com/sahabatservice"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Ekosistem Djong",
+      "url": "https://sahabatservice.github.io/id/"
+    },
+    "about": [
+      "DjongJS", "Next.js", "Express", "NestJS",
+      "DjongPY", "FastAPI", "Django",
+      "DjongPHP", "Laravel", "Symfony",
+      "DjongNET", "ASP.NET Core",
+      "DjongGO", "Gin", "Fiber", "Echo",
+      "DjongRS", "Actix Web", "Axum"
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --surface:#0f172a; --surface-alt:#131f33; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --heading:#f8fafc; --accent:#38bdf8; --code-bg:#1e293b; --code-fg:#7dd3fc; }
+    [data-theme="light"] { --bg:#f8fafc; --surface:#ffffff; --surface-alt:#f1f5f9; --border:#cbd5e1; --text:#1e293b; --muted:#475569; --heading:#0f172a; --accent:#0284c7; --code-bg:#e2e8f0; --code-fg:#0f172a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 72px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+    header a.brand { display: inline-flex; align-items: center; text-decoration: none; }
+    header img { width: 240px; max-width: 100%; height: auto; display: block; }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill { padding: 6px 14px; border-radius: 999px; font-size: 13px; text-decoration: none; color: var(--muted); border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-family: inherit; }
+    .pill.active, .pill:hover { color: var(--accent); border-color: var(--accent); }
+    h1 { font-size: 30px; color: var(--heading); margin: 0 0 10px; letter-spacing: -0.02em; }
+    h2 { font-size: 20px; color: var(--heading); margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 16px; color: var(--heading); margin: 22px 0 8px; }
+    .lead { color: var(--muted); max-width: 820px; margin: 0 0 24px; font-size: 15.5px; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+    .toc a { font-size: 12.5px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--accent); text-decoration: none; }
+    .toc a:hover { border-color: var(--accent); text-decoration: underline; }
+    .note-box { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 0 0 28px; font-size: 14px; color: var(--text); }
+    .note-box strong { color: var(--heading); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+    th, td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); color: var(--heading); white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: none; }
+    td a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    td a:hover { text-decoration: underline; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+    .card h3 { margin: 0 0 10px; font-size: 15.5px; }
+    .card ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+    .card li { margin-bottom: 6px; }
+    .card li strong { color: var(--text); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code-bg); color: var(--code-fg); padding: 2px 6px; border-radius: 4px; font-size: 12.5px; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html" aria-label="Beranda Ekosistem Djong">
+        <img src="../assets/djong-ecosystem-logo.svg" alt="Ekosistem Djong" />
+      </a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a class="pill" href="./index.html">Portal</a>
+        <a class="pill active" href="./comparison.html" aria-current="page">Perbandingan</a>
+        <a class="pill" href="../ui-demo.html">Demo @djong/ui</a>
+        <a class="pill" href="../comparison.html">English</a>
+        <button type="button" class="pill" id="theme-toggle" aria-label="Ubah tema warna">Mode Terang</button>
+        <a class="pill" href="https://github.com/sahabatservice" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Perbandingan Teknis &amp; Trade-off</h1>
+      <p class="lead">
+        Perbandingan teknis yang objektif antara enam framework zero-dependency Djong dan framework web mapan di setiap ekosistem bahasa.
+        Setiap pilihan arsitektur membawa konsekuensi: Djong memprioritaskan nol dependensi eksternal, primitif seragam lintas bahasa, dan kode sumber yang mudah diaudit,
+        sedangkan framework mapan memprioritaskan keluasan ekosistem, integrasi khusus, dan adopsi industri jangka panjang.
+      </p>
+
+      <div class="toc" aria-label="Lompat ke bagian">
+        <a href="#js">DjongJS vs Next.js / Express / NestJS</a>
+        <a href="#py">DjongPY vs FastAPI / Django</a>
+        <a href="#php">DjongPHP vs Laravel / Symfony</a>
+        <a href="#net">DjongNET vs ASP.NET Core</a>
+        <a href="#go">DjongGO vs Gin / Fiber / Echo</a>
+        <a href="#rs">DjongRS vs Actix Web / Axum</a>
+        <a href="#matrix">Matriks Keputusan</a>
+      </div>
+
+      <div class="note-box">
+        <strong>Batasan Dasar:</strong> Keenam framework Djong menerapkan aturan ketat <code>0</code> dependensi runtime pihak ketiga.
+        Hal ini menghilangkan risiko rantai pasok transitif dan menyederhanakan audit keamanan, tetapi berarti Djong tidak menyertakan driver native database eksternal (seperti protokol wire PostgreSQL),
+        ORM penuh, atau marketplace plugin pihak ketiga.
+      </div>
+
+      <h2 id="js">1. JavaScript / Node.js: DjongJS vs Next.js, Express, NestJS</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensi</th>
+              <th>DjongJS</th>
+              <th>Next.js</th>
+              <th>Express</th>
+              <th>NestJS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Dependensi Runtime</strong></td>
+              <td><code>0</code> (stdlib Node.js 22+, <code>node:sqlite</code>)</td>
+              <td>Pohon dependensi besar (React, SWC/Turbopack, webpack)</td>
+              <td>Menengah (~30 paket transitif)</td>
+              <td>Besar (RxJS, reflect-metadata, adapter Express/Fastify)</td>
+            </tr>
+            <tr>
+              <td><strong>Langkah Build</strong></td>
+              <td>Opsional / tidak wajib (ESM native)</td>
+              <td>Wajib (compiler, bundler, pipeline RSC)</td>
+              <td>Tidak ada (opsional untuk TypeScript)</td>
+              <td>Wajib (kompilasi decorator TypeScript)</td>
+            </tr>
+            <tr>
+              <td><strong>Cakupan Bawaan</strong></td>
+              <td>Router, RPC, Signals, SQLite, Auth + TOTP, RBAC, SSE/WS, CSP/SSRF, MCP</td>
+              <td>SSR/SSG/ISR, React Server Components, App Router, optimasi gambar/font</td>
+              <td>Routing HTTP dan pipeline middleware minimal</td>
+              <td>Container DI, controller modular, GraphQL, microservices, OpenAPI</td>
+            </tr>
+            <tr>
+              <td><strong>Ekosistem &amp; Talenta</strong></td>
+              <td>Kecil, mandiri</td>
+              <td>Sangat besar; standar untuk aplikasi full-stack React</td>
+              <td>Katalog middleware sangat luas</td>
+              <td>Adopsi enterprise TypeScript yang kuat</td>
+            </tr>
+            <tr>
+              <td><strong>Trade-off Utama</strong></td>
+              <td>Tanpa ekosistem React/JSX; butuh Node.js 22+; komunitas lebih kecil</td>
+              <td>Toolchain berat, perubahan paradigma besar berkala, fitur terikat vendor</td>
+              <td>Header keamanan, validasi, auth, dan struktur harus dirakit manual</td>
+              <td>Boilerplate dan abstraksi tinggi untuk layanan kecil</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="py">2. Python: DjongPY vs FastAPI, Django</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensi</th>
+              <th>DjongPY</th>
+              <th>FastAPI</th>
+              <th>Django</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Dependensi Runtime</strong></td>
+              <td><code>0</code> (stdlib Python 3.11+, <code>sqlite3</code>)</td>
+              <td>Starlette, Pydantic v2 (inti Rust), Uvicorn/Hypercorn</td>
+              <td><code>asgiref</code>, <code>sqlparse</code> (ditambah driver Postgres/MySQL)</td>
+            </tr>
+            <tr>
+              <td><strong>Protokol Server</strong></td>
+              <td>Server HTTP bawaan + callable ASGI 3.0</td>
+              <td>ASGI 3.0 (membutuhkan server ASGI eksternal)</td>
+              <td>WSGI dan ASGI</td>
+            </tr>
+            <tr>
+              <td><strong>Validasi &amp; Dokumentasi</strong></td>
+              <td>Validasi schema bawaan + RPC + MCP</td>
+              <td>Validasi berbasis tipe Pydantic + OpenAPI/Swagger UI otomatis</td>
+              <td>Django Forms / validasi Model (DRF atau Ninja untuk OpenAPI)</td>
+            </tr>
+            <tr>
+              <td><strong>Database &amp; Admin</strong></td>
+              <td>Helper SQLite native; tanpa ORM penuh atau admin otomatis</td>
+              <td>Bebas pilih (SQLAlchemy, Tortoise, SQLModel)</td>
+              <td>ORM matang, migrasi skema, dan Admin UI otomatis</td>
+            </tr>
+            <tr>
+              <td><strong>Trade-off Utama</strong></td>
+              <td>Tidak ada generasi OpenAPI statis setara Pydantic atau mesin migrasi relasional</td>
+              <td>Auth, admin, ORM, dan migrasi perlu dirakit dari paket terpisah</td>
+              <td>Warisan sinkron lebih berat; jejak lebih besar untuk microservice kecil</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="php">3. PHP: DjongPHP vs Laravel, Symfony</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensi</th>
+              <th>DjongPHP</th>
+              <th>Laravel</th>
+              <th>Symfony</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Dependensi Runtime</strong></td>
+              <td><code>0</code> paket Composer (autoloader PSR-4 bawaan)</td>
+              <td>Graf Composer besar (komponen Symfony, Carbon, Monolog, dll.)</td>
+              <td>Paket Composer modular (resep Flex)</td>
+            </tr>
+            <tr>
+              <td><strong>Arsitektur</strong></td>
+              <td>Request handler ringan, RPC, SQLite, RBAC, TOTP, Webhooks, MCP</td>
+              <td>MVC terstruktur, ORM Active Record Eloquent, Facades, Blade</td>
+              <td>Container DI terpisah, HttpKernel, integrasi Doctrine ORM, Twig</td>
+            </tr>
+            <tr>
+              <td><strong>Ekosistem</strong></td>
+              <td>Minimal, deployment paket tunggal</td>
+              <td>Sangat luas (Horizon, Nova, Cashier, Filament, Livewire)</td>
+              <td>Komponen reusable tingkat enterprise dan rilis LTS</td>
+            </tr>
+            <tr>
+              <td><strong>Trade-off Utama</strong></td>
+              <td>Tanpa ORM Eloquent/Doctrine, tanpa ekosistem template Blade/Twig atau tooling Forge/Vapor</td>
+              <td>Direktori vendor besar, abstraksi magis, pembaruan paket rutin</td>
+              <td>Kurva konfigurasi lebih curam dan setup lebih panjang untuk aplikasi kecil</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="net">4. C# / .NET: DjongNET vs ASP.NET Core</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensi</th>
+              <th>DjongNET</th>
+              <th>ASP.NET Core</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Dependensi Runtime</strong></td>
+              <td><code>0</code> paket NuGet (murni BCL .NET 9)</td>
+              <td>Shared framework Microsoft.AspNetCore + ekosistem NuGet (EF Core, Identity, dll.)</td>
+            </tr>
+            <tr>
+              <td><strong>Transport HTTP</strong></td>
+              <td>Listener HTTP BCL bawaan &amp; pipeline in-process</td>
+              <td>Kestrel (HTTP/1.1, HTTP/2, HTTP/3 siap produksi, TLS, Native AOT)</td>
+            </tr>
+            <tr>
+              <td><strong>Cakupan Bawaan</strong></td>
+              <td>Router, RPC, DjongDB, Auth + TOTP, RBAC, SSE/WS, Telemetry, MCP</td>
+              <td>Minimal APIs, MVC, Razor/Blazor, SignalR, gRPC, OpenTelemetry, Identity</td>
+            </tr>
+            <tr>
+              <td><strong>Trade-off Utama</strong></td>
+              <td>Bukan pengganti Kestrel untuk beban HTTP/2+3 publik; tanpa migrasi EF Core</td>
+              <td>Permukaan konfigurasi dan graf NuGet lebih berat untuk alat internal kecil</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="go">5. Go: DjongGO vs Gin, Fiber, Echo</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensi</th>
+              <th>DjongGO</th>
+              <th>Gin</th>
+              <th>Fiber</th>
+              <th>Echo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Modul Eksternal</strong></td>
+              <td><code>0</code> (murni stdlib Go 1.23+)</td>
+              <td>~25+ modul transitif</td>
+              <td>Berbasis <code>fasthttp</code> + modul eksternal</td>
+              <td>Sejumlah kecil modul eksternal</td>
+            </tr>
+            <tr>
+              <td><strong>Kompatibilitas <code>net/http</code></strong></td>
+              <td>Kompatibel penuh dengan <code>http.Handler</code></td>
+              <td>Kompatibel melalui wrapper</td>
+              <td>Tidak kompatibel (pakai <code>fasthttp</code>, tanpa HTTP/2 stdlib)</td>
+              <td>Kompatibel penuh dengan <code>net/http</code></td>
+            </tr>
+            <tr>
+              <td><strong>Cakupan Bawaan</strong></td>
+              <td>Router, RPC, Auth + TOTP, RBAC, Queue, SSE/WS, CSP/SSRF, MCP</td>
+              <td>Router radix cepat, binding JSON, validator</td>
+              <td>API bergaya Express, throughput mentah tinggi</td>
+              <td>Router, kumpulan middleware, auto-TLS</td>
+            </tr>
+            <tr>
+              <td><strong>Trade-off Utama</strong></td>
+              <td>Penyimpanan tertanam saja (DjongDB) kecuali pengguna menambah driver SQL eksternal; komunitas lebih kecil</td>
+              <td>Menambah dependensi pihak ketiga untuk fitur yang sebagian sudah tersedia di stdlib Go 1.22+</td>
+              <td>Tipe HTTP non-standar memutus middleware standar dan HTTP/2</td>
+              <td>Auth, TOTP, webhook, dan RPC memerlukan pustaka terpisah</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="rs">6. Rust: DjongRS vs Actix Web, Axum</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensi</th>
+              <th>DjongRS</th>
+              <th>Actix Web</th>
+              <th>Axum</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Crate Eksternal</strong></td>
+              <td><code>0</code> (murni Rust 2021 <code>std</code>)</td>
+              <td>150+ crate dalam pohon dependensi</td>
+              <td>100+ crate (Tokio, Hyper, Tower, Serde)</td>
+            </tr>
+            <tr>
+              <td><strong>Model Konkurensi</strong></td>
+              <td>Thread pustaka standar / I/O sinkron</td>
+              <td>Runtime async berbasis aktor (Actix + Tokio)</td>
+              <td>I/O async pada Tokio + Hyper + middleware Tower</td>
+            </tr>
+            <tr>
+              <td><strong>Waktu Kompilasi &amp; Audit</strong></td>
+              <td>Build bersih sangat cepat; seluruh kode dapat diaudit dalam hitungan menit</td>
+              <td>Waktu kompilasi awal lebih lama; permukaan audit crate besar</td>
+              <td>Build awal menengah-lama; bergantung pada ekosistem Tokio/Tower</td>
+            </tr>
+            <tr>
+              <td><strong>Dukungan Protokol</strong></td>
+              <td>HTTP/1.1, SSE, WebSocket (RFC 6455), RPC, MCP</td>
+              <td>HTTP/1.1, HTTP/2, TLS (rustls/openssl), WebSocket</td>
+              <td>HTTP/1.1, HTTP/2, HTTP/3 (via ekstensi), ekosistem Tower</td>
+            </tr>
+            <tr>
+              <td><strong>Trade-off Utama</strong></td>
+              <td>Tanpa runtime async I/O (Tokio), tanpa terminasi TLS native atau HTTP/2 (letakkan di belakang reverse proxy seperti Nginx/Caddy di produksi)</td>
+              <td>Signature tipe lebih kompleks dan graf crate berat</td>
+              <td>Auth, serialisasi, dan middleware keamanan perlu dirakit dari beberapa crate</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="matrix">7. Matriks Keputusan: Kapan Memilih Djong vs Framework Mapan</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Skenario / Kebutuhan</th>
+              <th>Pilihan yang Disarankan</th>
+              <th>Alasan Teknis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Lingkungan zero-dependency ketat atau air-gapped (kepatuhan, pemerintahan, audit ketat)</td>
+              <td><strong>Djong</strong></td>
+              <td>Nol paket pihak ketiga menghilangkan triase CVE transitif dan kerumitan mirror offline.</td>
+            </tr>
+            <tr>
+              <td>Tim poliglot yang menginginkan konvensi RPC, Auth, Keamanan, dan MCP seragam lintas bahasa</td>
+              <td><strong>Djong</strong></td>
+              <td>Primitif seragam di JS, Python, PHP, .NET, Go, dan Rust mengurangi beban perpindahan konteks.</td>
+            </tr>
+            <tr>
+              <td>Alat internal, layanan local-first, pendamping CLI, atau backend AI berbasis MCP</td>
+              <td><strong>Djong</strong></td>
+              <td>Default keamanan lengkap, SQLite/DjongDB, dan server MCP native dengan konfigurasi minimal.</td>
+            </tr>
+            <tr>
+              <td>Model domain relasional kompleks yang memerlukan migrasi skema, relasi ORM, dan panel admin</td>
+              <td><strong>Framework Mapan</strong> (Django, Laravel, ASP.NET Core + EF Core)</td>
+              <td>ORM matang dan pipeline migrasi menghemat upaya rekayasa yang signifikan pada skema kompleks.</td>
+            </tr>
+            <tr>
+              <td>Aplikasi frontend React / TypeScript skala besar dengan SSR, RSC, dan ekosistem UI pihak ketiga</td>
+              <td><strong>Framework Mapan</strong> (Next.js)</td>
+              <td>Integrasi mendalam dengan React, bundler, edge CDN, dan pustaka komponen yang sudah ada.</td>
+            </tr>
+            <tr>
+              <td>API publik berkonkurensi tinggi yang membutuhkan HTTP/2, HTTP/3, gRPC, atau runtime async Rust/Kestrel</td>
+              <td><strong>Framework Mapan</strong> (Axum, Actix Web, ASP.NET Core, Go + reverse proxy)</td>
+              <td>Mesin I/O async teruji produksi dan stack TLS/HTTP2+3 native menangani konkurensi jaringan ekstrem secara langsung.</td>
+            </tr>
+            <tr>
+              <td>Tim besar yang merekrut berdasarkan familiaritas framework dan integrasi plugin SaaS siap pakai</td>
+              <td><strong>Framework Mapan</strong></td>
+              <td>Framework arus utama menyediakan basis talenta lebih luas, dukungan komersial, dan integrasi siap pakai.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Keunggulan Djong</h3>
+          <ul>
+            <li><strong>Permukaan rantai pasok nol:</strong> Tanpa lockfile membengkak, tanpa risiko pembajakan paket transitif, build deterministik.</li>
+            <li><strong>Keamanan bawaan sejak awal:</strong> Guard SSRF, CSP nonce, HSTS, pencabutan token, lockout login, dan redaksi secret sudah tersedia.</li>
+            <li><strong>Paritas lintas bahasa:</strong> Berpindah antara JS, Python, PHP, .NET, Go, dan Rust tanpa mempelajari ulang pola routing, RPC, atau MCP.</li>
+            <li><strong>Audit penuh &amp; onboarding cepat:</strong> Seluruh kode framework dapat dibaca dan diverifikasi tanpa menelusuri ratusan paket.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Keunggulan Framework Mapan</h3>
+          <ul>
+            <li><strong>Kedalaman ekosistem:</strong> Ribuan adapter teruji untuk database, antrean pesan, gerbang pembayaran, dan observabilitas.</li>
+            <li><strong>ORM &amp; migrasi matang:</strong> Eloquent, Doctrine, Django ORM, SQLAlchemy, dan EF Core menangani beban kerja relasional kompleks.</li>
+            <li><strong>Skala protokol &amp; runtime:</strong> Dukungan native HTTP/2, HTTP/3, gRPC, serta runtime async I/O seperti Kestrel dan Tokio/Hyper.</li>
+            <li><strong>Komunitas &amp; rekrutmen:</strong> Dokumentasi luas, cakupan tanya-jawab melimpah, dan kontrak dukungan enterprise.</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span>Lisensi MIT &mdash; Copyright (c) 2026 sahabatservice</span>
+      <span>
+        <a href="./index.html">Portal</a> &middot;
+        <a href="../ui-demo.html">Demo @djong/ui</a> &middot;
+        <a href="https://github.com/sahabatservice">github.com/sahabatservice</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var root = document.documentElement;
+      btn.addEventListener('click', function () {
+        var isLight = root.getAttribute('data-theme') === 'light';
+        if (isLight) {
+          root.removeAttribute('data-theme');
+          btn.textContent = 'Mode Terang';
+        } else {
+          root.setAttribute('data-theme', 'light');
+          btn.textContent = 'Mode Gelap';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
