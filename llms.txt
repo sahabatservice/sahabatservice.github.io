@@ -33,6 +33,8 @@
 - @djong/env (npm): `npm install @djong/env` | https://www.npmjs.com/package/@djong/env
 - @djong/logger (npm): `npm install @djong/logger` | https://www.npmjs.com/package/@djong/logger
 - @djong/cache (npm): `npm install @djong/cache` | https://www.npmjs.com/package/@djong/cache
+- @djong/auth (npm): `npm install @djong/auth` | https://www.npmjs.com/package/@djong/auth
+- @djong/rate-limit (npm): `npm install @djong/rate-limit` | https://www.npmjs.com/package/@djong/rate-limit
 - djong-security-action (GitHub Marketplace): `uses: sahabatservice/djong-security-action@v0.1.1` | https://github.com/marketplace/actions/djong-security-zero-dep-audit
 - djong-saas-kit (GitHub Template): `git clone https://github.com/sahabatservice/djong-saas-kit.git` | https://github.com/sahabatservice/djong-saas-kit
 - djong-mobile-kit (GitHub Template): `git clone https://github.com/sahabatservice/djong-mobile-kit.git` | https://github.com/sahabatservice/djong-mobile-kit
@@ -59,6 +61,8 @@
 - **@djong/env** (Zero-dependency layered `.env` loader & typed environment schema validator (`port`, `url`, `boolean`, `number`, `enum`, `json`, `.secret()`) with fail-fast errors and secret redaction): https://github.com/sahabatservice/djong-env
 - **@djong/logger** (Zero-dependency structured JSON & pretty logger with child contexts, OpenTelemetry trace IDs, timers, automatic secret/PII redaction, and anti-CRLF log-injection protection): https://github.com/sahabatservice/djong-logger
 - **@djong/cache** (Zero-dependency O(1) LRU + TTL + Stale-While-Revalidate + Singleflight (anti-stampede) cache with tag/prefix invalidation, memory budget `maxBytes`, and `.stats()`): https://github.com/sahabatservice/djong-cache
+- **@djong/auth** (Zero-dependency authentication & cryptography toolkit: JWT (`HS256`/`HS384`/`HS512`/`EdDSA` Ed25519) with strict `alg` pinning & `RevocationStore`, `scrypt` password hashing, RFC 6238 TOTP 2FA + backup codes, OAuth2 PKCE (`S256`), signed CSRF, and `LoginLockout`): https://github.com/sahabatservice/djong-auth
+- **@djong/rate-limit** (Zero-dependency rate limiting & abuse protection (Sliding Window, Fixed Window, Token Bucket) with bounded `MemoryStore`, standard IETF `RateLimit-*` headers, spoof-resistant `extractClientIp`, and Node/Fetch middleware): https://github.com/sahabatservice/djong-rate-limit
 - **djong-mobile-kit** (Multi-platform Flutter starter template (Android/iOS/Web/Desktop) built with `djong_flutter` and pure `flutter/widgets.dart` — Auth + TOTP 2FA, Workspace switcher, Realtime SSE Activity Feed, Offline-First Mutation Queue, Dark/Light theme): https://github.com/sahabatservice/djong-mobile-kit
 
 ## Verified Benchmark (5,000 Dynamic JSON Route Dispatches on Ubuntu CI)

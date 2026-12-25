@@ -47,6 +47,8 @@ Inspired by the Nusantara *Djong* ship — built with massive capacity and multi
 | **@djong/env** | [npm](https://www.npmjs.com/package/@djong/env) | `npm install @djong/env` |
 | **@djong/logger** | [npm](https://www.npmjs.com/package/@djong/logger) | `npm install @djong/logger` |
 | **@djong/cache** | [npm](https://www.npmjs.com/package/@djong/cache) | `npm install @djong/cache` |
+| **@djong/auth** | [npm](https://www.npmjs.com/package/@djong/auth) | `npm install @djong/auth` |
+| **@djong/rate-limit** | [npm](https://www.npmjs.com/package/@djong/rate-limit) | `npm install @djong/rate-limit` |
 | **djong-security-action** | [GitHub Marketplace](https://github.com/marketplace/actions/djong-security-zero-dep-audit) | `uses: sahabatservice/djong-security-action@v0.1.1` |
 | **djong-saas-kit** | [GitHub Template](https://github.com/sahabatservice/djong-saas-kit) | `git clone https://github.com/sahabatservice/djong-saas-kit.git` |
 | **djong-mobile-kit** | [GitHub Template](https://github.com/sahabatservice/djong-mobile-kit) | `git clone https://github.com/sahabatservice/djong-mobile-kit.git` |
@@ -78,6 +80,8 @@ Inspired by the Nusantara *Djong* ship — built with massive capacity and multi
 | **@djong/env** | Node.js `>= 22` | `0` | [README](https://github.com/sahabatservice/djong-env#readme) | — | [Repo](https://github.com/sahabatservice/djong-env) |
 | **@djong/logger** | Node.js `>= 22` | `0` | [README](https://github.com/sahabatservice/djong-logger#readme) | — | [Repo](https://github.com/sahabatservice/djong-logger) |
 | **@djong/cache** | Node.js `>= 22` / ESM | `0` | [README](https://github.com/sahabatservice/djong-cache#readme) | — | [Repo](https://github.com/sahabatservice/djong-cache) |
+| **@djong/auth** | Node.js `>= 22` / ESM | `0` | [README](https://github.com/sahabatservice/djong-auth#readme) | — | [Repo](https://github.com/sahabatservice/djong-auth) |
+| **@djong/rate-limit** | Node.js `>= 22` / ESM | `0` | [README](https://github.com/sahabatservice/djong-rate-limit#readme) | — | [Repo](https://github.com/sahabatservice/djong-rate-limit) |
 | **djong-mobile-kit** | GitHub Template (Flutter / Dart) | `0` | [README](https://github.com/sahabatservice/djong-mobile-kit#readme) | — | [Repo](https://github.com/sahabatservice/djong-mobile-kit) |
 
 ---
